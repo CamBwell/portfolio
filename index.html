@@ -1,0 +1,875 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<title>Cameron Barnwell</title>
+<meta name="description" content="Cameron Barnwell: SCAD Fashion Marketing student and soccer player. Content, creative production and brand campaigns for sport. Nike, Mizuno, Vivienne Westwood, BDG.">
+<meta property="og:title" content="Cameron Barnwell, Portfolio">
+<meta property="og:description" content="Content, creative production and brand campaigns for sport.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://cameronbarnwellportfolio.com/img/portrait.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Nothing+You+Could+Do&display=swap">
+<style>
+/* The dossier. Cameron's portfolio as a stack of photocopied case files:
+   scanned paper, black ink, plain typed labels, and ballpoint notes that write
+   themselves in as you scroll. The only color is the work itself.
+   The portrait opens with his face built from tiles of his own projects,
+   which scatter as you scroll to reveal him. Single paper look by design.
+   (Handwriting font is a stand-in until Cameron's real handwriting scans arrive.) */
+:root{
+  --paper:#eeebe4;
+  --sheet:#f7f5f0;
+  --ink:#141414;
+  --pencil:#6e6b66;
+  --rule:#cfcac0;
+  --type:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --hand:"Nothing You Could Do","Bradley Hand","Segoe Print",cursive;
+  --gutter:max(16px,env(safe-area-inset-left,0px));
+  --gutter-r:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--type);font-size:16px;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+/* paper grain over everything */
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.28;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .43 0 0 0 0 .4 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter-r)}
+.label{display:inline-block;border:1px solid var(--ink);padding:3px 10px;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;background:var(--sheet)}
+.hand{font-family:var(--hand);font-weight:400;line-height:1.25}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;font-size:14px}
+.bar .who{font-weight:700;text-decoration:none}
+.bar nav{display:flex;gap:22px}
+.bar nav a{text-decoration:none}
+.bar nav a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* ink that draws itself */
+.ink{position:absolute;overflow:visible;pointer-events:none;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ink path,.ink ellipse{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.6,.1,.3,1)}
+.in .ink path,.in .ink ellipse{stroke-dashoffset:0}
+.write{clip-path:inset(-20% 100% -20% 0);transition:clip-path 1.2s steps(18,end)}
+.in .write{clip-path:inset(-20% 0 -20% 0)}
+.d1{transition-delay:.3s!important}.d2{transition-delay:.6s!important}.d3{transition-delay:.9s!important}.d4{transition-delay:1.2s!important}.d5{transition-delay:1.5s!important}
+
+/* ---------- hero: the ID sheet ---------- */
+.hero{position:relative;height:260vh}
+.hero-pin{position:sticky;top:calc(53px + env(safe-area-inset-top,0px));height:calc(100vh - 53px - env(safe-area-inset-top,0px));overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hero-pin .stage{width:100%}
+.cue{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--pencil);opacity:var(--cue,1)}
+.tile{opacity:var(--to,1)}
+.stage{--cw:min(clamp(220px,24vw,340px),calc((100vh - 300px) * 704 / 1240));position:relative;height:calc(40px + var(--cw) * 1240 / 704 + 120px);max-width:1240px;margin:0 auto}
+.card{position:absolute;left:50%;top:40px;width:var(--cw);aspect-ratio:704/1240;transform:translateX(-50%)}
+.copy-img{position:absolute;inset:0;background:url(img/portrait.jpg) center/cover;filter:contrast(1.35) brightness(1.04);mix-blend-mode:multiply}
+.copy-img::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 37px,rgba(0,0,0,.03) 37px 38px,transparent 38px 91px)}
+.ghost{position:absolute;top:40px;width:calc(var(--cw) * .62);height:calc(var(--cw) * 1240 / 704);opacity:.2;overflow:hidden;transition:transform .2s linear}
+.ghost.l .copy-img{background-position:85% center}.ghost.r .copy-img{background-position:15% center}
+.ghost .copy-img{filter:contrast(1.1) brightness(1.25) blur(.3px)}
+.ghost.l{right:calc(50% + var(--cw)/2 + 22px)}
+.ghost.r{left:calc(50% + var(--cw)/2 + 22px)}
+.tiles{position:absolute;left:-13%;top:6%;width:105%;height:60%;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);gap:0}
+.tile{position:relative;overflow:hidden;transform:translate(var(--tx,0),var(--ty,0)) rotate(var(--tr,0));transition:transform .08s linear;box-shadow:0 0 0 .5px rgba(0,0,0,.15)}
+.tile img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05)}
+@keyframes flip{from{transform:scale(.2) rotate(-8deg);opacity:0}}
+.loaded .tile{animation:flip .55s cubic-bezier(.2,.9,.3,1.2) backwards;animation-delay:calc(var(--i) * 70ms + .4s)}
+.name-tag{position:absolute;left:50%;top:calc(40px + var(--cw) * 1240 / 704 + 16px);transform:translateX(-50%);display:grid;justify-items:center;gap:6px;text-align:center;white-space:nowrap}
+.name-tag h1{margin:0;font-size:clamp(17px,1.6vw,21px);font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ink);padding:6px 18px;background:var(--sheet)}
+.name-tag p{margin:0;font-size:15px}
+.anno{position:absolute;font-size:clamp(15px,1.35vw,19px);max-width:260px}
+.anno .ink{width:100%;height:100%;left:0;top:0}
+.a-dims{left:calc(50% - 150px);top:0}
+.a-left{right:calc(50% + var(--cw)/2 + 34px);top:46%;text-align:right;background:var(--paper);padding:4px 8px}
+.a-right{left:calc(50% + var(--cw)/2 + 40px);top:30%;background:var(--paper);padding:4px 8px}
+.a-right2{left:calc(50% + var(--cw)/2 + 40px);top:40%;background:var(--paper);padding:4px 8px}
+.a-sign{left:calc(50% + var(--cw)/2 - 20px);bottom:-6px;font-size:clamp(34px,3.4vw,48px);transform:rotate(-6deg)}
+.hero .ink.frame{inset:0;width:100%;height:100%}
+
+/* ---------- intro ---------- */
+.intro{padding-block:40px 120px}
+.intro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;align-items:start;border-top:1px solid var(--ink);padding-top:18px}
+.intro p{margin:0;font-size:clamp(24px,2.6vw,36px);line-height:1.22;font-weight:500;max-width:30ch;letter-spacing:-.01em}
+.intro .side{display:grid;gap:10px;font-size:14px}
+.intro .side span{display:block;color:var(--pencil)}
+
+/* ---------- files index ---------- */
+.contents{padding-bottom:80px}
+.contents h2{margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.contents ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.contents a{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1fr) 130px;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-size:clamp(18px,2vw,26px);font-weight:500;align-items:baseline;transition:background .2s,padding .3s}
+.contents a span{font-size:14px;color:var(--pencil);font-weight:400}
+.contents a:hover{background:var(--sheet);padding-left:10px}
+
+/* ---------- case file sheets ---------- */
+.file{position:relative;margin:0 auto 140px;max-width:1240px}
+.sheet{position:relative;background:var(--sheet);box-shadow:0 1px 0 rgba(0,0,0,.04),0 30px 60px -40px rgba(0,0,0,.45);padding:28px clamp(18px,3vw,44px) 44px;}
+.file-head{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:10px 24px;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:12px;font-size:13px}
+.file-head .label{font-size:12px}
+.file-head span{min-width:0}
+.file-head span b{display:block;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--pencil)}
+.file h2{margin:28px 0 8px;font-size:clamp(44px,7vw,104px);line-height:.92;font-weight:700;letter-spacing:-.035em}
+.file .brief{margin:0 0 36px;max-width:60ch;font-size:17px}
+.board{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:start}
+.ph{position:relative;margin:0}
+.ph img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.ph figcaption{font-size:12px;color:var(--pencil);padding-top:6px}
+.ph .note{position:absolute;font-family:var(--hand);font-size:clamp(15px,1.5vw,20px);line-height:1.2;white-space:nowrap}
+.ph .ink{left:0;top:0;width:100%;height:100%}
+.tapeit::before{content:"";position:absolute;z-index:2;top:-11px;left:50%;width:90px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(240,236,224,.82);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.span-7{grid-column:span 7}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-6{grid-column:span 6}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
+.push{margin-top:70px}
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px;border-top:1px solid var(--rule);padding-top:14px;font-size:14px}
+.specs dt{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--pencil)}
+.specs dd{margin:2px 0 0}
+.strip{display:flex;gap:14px;overflow-x:auto;padding:24px 2px 10px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.strip figure{margin:0;flex:0 0 auto;scroll-snap-align:start}
+.strip img{display:block;height:clamp(200px,30vw,340px);width:auto;mix-blend-mode:multiply}
+.strip figcaption{font-size:12px;color:var(--pencil);padding-top:6px}
+.strip-label{display:flex;justify-content:space-between;gap:12px;margin-top:44px;font-size:13px}
+.strip-label b{font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.strip-label span{color:var(--pencil)}
+.film video{display:block;width:100%;aspect-ratio:2.35/1;background:#111}
+.empty{display:grid;place-items:center;aspect-ratio:4/5;border:1px dashed var(--pencil);font-family:var(--hand);font-size:20px;color:var(--pencil);text-align:center;padding:16px}
+.empty.wide{aspect-ratio:16/10}
+
+
+/* type scale: one display size for every section title, one body, one label */
+.H{margin:0;font-size:clamp(44px,6.4vw,96px);line-height:.92;font-weight:700;letter-spacing:-.035em}
+.file-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:32px;align-items:end;margin:28px 0 36px}
+.file-top p{margin:0;font-size:17px;max-width:44ch;justify-self:end}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;row-gap:56px}
+.ph.wide{grid-column:span 12}.ph.half{grid-column:span 6}
+.ph.wide img,.ph.wide video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#111}
+.ph.half img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%}
+.ph.half.land img{aspect-ratio:16/9}
+.ph.half video.vert{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#111}
+.empty.fill{aspect-ratio:16/9}
+.empty.tall{aspect-ratio:4/5}
+
+
+[hidden]{display:none!important}
+/* Westwood: the film plays through on arrival, then swipes to stills + bio */
+.film-room{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-bottom:120px;height:calc(100svh - 53px - env(safe-area-inset-top,0px));min-height:520px;overflow:hidden;background:#0b0b0b;color:#f3f0ea;scroll-margin-top:calc(53px + env(safe-area-inset-top,0px))}
+.fr-track{display:flex;width:200%;height:100%;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.film-room.swiped .fr-track{transform:translateX(-50%)}
+.fr-panel{position:relative;width:50%;height:100%;overflow:hidden}
+.fr-panel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fr-panel.film::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.7) 0,rgba(0,0,0,0) 40%,rgba(0,0,0,.35) 100%)}
+.fr-top{position:absolute;z-index:2;top:18px;left:var(--gutter);right:var(--gutter-r);display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.fr-bottom{position:absolute;z-index:2;left:var(--gutter);right:var(--gutter-r);bottom:clamp(24px,5vh,56px);display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.fr-bottom .H{color:#f3f0ea;transition:opacity .8s}
+.film-room.playing .fr-bottom .H{opacity:.0}
+.fr-btns{display:flex;gap:10px;flex-wrap:wrap}
+.fr-bar{position:absolute;z-index:2;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.2)}
+.fr-bar i{display:block;height:100%;width:0;background:#f3f0ea}
+.sound{font:600 13px var(--type);color:#f3f0ea;background:rgba(0,0,0,.35);border:1px solid #f3f0ea;padding:10px 16px;cursor:pointer;white-space:nowrap}
+.sound:hover{background:#f3f0ea;color:#111}
+.fr-panel.stills{background:var(--sheet);color:var(--ink);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(20px,3vw,48px);padding:clamp(20px,4vh,44px) var(--gutter-r) clamp(20px,4vh,44px) var(--gutter);overflow-y:auto}
+.stills .bio{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-width:0}
+.stills .bio p{margin:12px 0 0;font-size:17px;max-width:36ch}
+.stills .specs{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
+.stills .sound{color:var(--ink);border-color:var(--ink);background:transparent}
+.stills .sound:hover{background:var(--ink);color:var(--sheet)}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;min-height:0}
+.mosaic figure{margin:0;overflow:hidden;min-height:0;opacity:0;transform:translateX(40px);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.mosaic figure.big{grid-column:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block}
+.film-room.swiped .mosaic figure{opacity:1;transform:none}
+.film-room.swiped .mosaic figure:nth-child(1){transition-delay:.7s}.film-room.swiped .mosaic figure:nth-child(2){transition-delay:.8s}.film-room.swiped .mosaic figure:nth-child(3){transition-delay:.9s}.film-room.swiped .mosaic figure:nth-child(4){transition-delay:1s}.film-room.swiped .mosaic figure:nth-child(5){transition-delay:1.1s}
+@media (max-width:860px){
+  .film-room{height:auto;min-height:0}
+  .film-room .fr-track{height:auto;align-items:stretch}
+  .fr-panel.film{height:calc(100svh - 53px)}
+  .fr-panel.stills{grid-template-columns:minmax(0,1fr);overflow:visible}
+  .film-room:not(.swiped) .fr-panel.stills{max-height:calc(100svh - 53px)}
+  .mosaic{grid-template-rows:none;grid-auto-rows:34vw}
+}
+@media (prefers-reduced-motion:reduce){.fr-track{transition:none}.mosaic figure{opacity:1;transform:none}}
+
+.bts{margin-top:28px}
+.bts video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#111;cursor:pointer}
+
+.trend4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:20px}
+.trend4 img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.trend4 figcaption{font-size:14px;color:var(--pencil);padding-top:10px}
+.trend4 figcaption b{display:block;color:var(--ink);font-size:17px;font-weight:600}
+@media (max-width:860px){.trend4{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}}
+
+
+/* swipeable decks */
+.deck{margin-top:44px}
+.dk-head{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:10px}
+.dk-head b{font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.dk-count{color:var(--pencil);font-variant-numeric:tabular-nums}
+.dk-view{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;background:#1a1a1a;aspect-ratio:16/9;max-height:78vh;scrollbar-width:none;cursor:grab;outline-offset:4px}
+.dk-view::-webkit-scrollbar{display:none}
+.dk-view.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.dk-slide{flex:0 0 100%;margin:0;scroll-snap-align:center;display:grid;place-items:center;min-width:0}
+.dk-slide img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.dk-nav{display:flex;align-items:center;gap:14px;margin-top:12px}
+.dk-nav button{font:600 16px var(--type);width:44px;height:44px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;flex:none}
+.dk-nav button:hover:not(:disabled){background:var(--ink);color:var(--sheet)}
+.dk-nav button:disabled{opacity:.3;cursor:default}
+.dk-bar{flex:1;height:2px;background:var(--rule)}
+.dk-bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
+.vw-deck{margin-top:-60px;margin-bottom:140px}
+.vw-deck .deck{margin-top:0}
+
+
+/* Westwood editorial as a page-turning magazine */
+.vw-mag{margin-top:-60px;margin-bottom:140px}
+.vw-mag .sheet{background:#8e1a1e;color:#f3eee4;box-shadow:0 30px 60px -40px rgba(0,0,0,.6)}
+.vw-mag .dk-count,.vw-mag .mag-hint{color:rgba(243,238,228,.72)}
+.vw-mag .mag{background:radial-gradient(60% 45% at 50% 88%,rgba(0,0,0,.32),rgba(0,0,0,0) 70%)}
+.vw-mag .mag-shadow{background:rgba(20,0,0,.7)}
+.vw-mag .dk-nav button{border-color:#f3eee4;color:#f3eee4}
+.vw-mag .dk-nav button:hover:not(:disabled){background:#f3eee4;color:#8e1a1e}
+.vw-mag .dk-bar{background:rgba(243,238,228,.25)}
+.vw-mag .dk-bar i{background:#f3eee4}
+.vw-mag :focus-visible{outline-color:#f3eee4}
+.mag{--ar:1.3486;--pw:min(42vw,calc((100vh - 300px) / var(--ar)),520px);display:flex;justify-content:center;padding:56px 0 64px;perspective:1700px;perspective-origin:50% 20%;overflow:hidden;outline-offset:6px;background:radial-gradient(60% 45% at 50% 88%,rgba(0,0,0,.16),rgba(0,0,0,0) 70%)}
+.mag-book{--tx:0px;position:relative;width:calc(var(--pw) * 2);height:calc(var(--pw) * var(--ar));transform-style:preserve-3d;transform:rotateX(14deg) translateX(var(--tx));transition:transform 1s cubic-bezier(.6,.05,.25,1);cursor:pointer;touch-action:pan-y}
+.mag-book:hover{transform:rotateX(10deg) translateX(var(--tx)) translateZ(10px)}
+/* soft cast shadow on the table */
+.mag-shadow{position:absolute;left:50%;top:2%;width:50%;height:100%;transform:translateZ(-30px);background:rgba(0,0,0,.42);filter:blur(22px);border-radius:6px;transition:left 1s,width 1s}
+.mag-book.open .mag-shadow{left:-1%;width:102%}
+.mag-book.end .mag-shadow{left:0;width:50%}
+/* page-edge stacks: thickness follows how many pages sit on each side */
+.stack{position:absolute;top:0;height:100%;width:50%;background:#f1ede4;transform:translateZ(-1px);border-radius:1px;transition:box-shadow .6s}
+.stack.l{left:0}.stack.r{left:50%}
+.leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.55,.05,.3,1)}
+.leaf.flipped{transform:rotateY(-180deg)}
+.leaf.turning{z-index:999!important}
+.leaf.hard .face{box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;overflow:hidden}
+.face img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.face.back{transform:rotateY(180deg)}
+.face::after,.face::before{content:"";position:absolute;inset:0;pointer-events:none}
+/* spine gutter + a light sheen across the paper */
+.face.front::after{background:linear-gradient(90deg,rgba(0,0,0,.34),rgba(0,0,0,.1) 4%,rgba(0,0,0,0) 13%,rgba(255,255,255,.06) 60%,rgba(0,0,0,.06) 100%)}
+.face.back::after{background:linear-gradient(270deg,rgba(0,0,0,.34),rgba(0,0,0,.1) 4%,rgba(0,0,0,0) 13%,rgba(255,255,255,.06) 60%,rgba(0,0,0,.06) 100%)}
+/* the turning page darkens as it lifts toward vertical, then brightens as it lands */
+.face::before{z-index:1;opacity:0;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.15))}
+.face.back::before{background:linear-gradient(270deg,rgba(0,0,0,.55),rgba(0,0,0,.15))}
+.leaf.turning .face::before{animation:pageShade 1s cubic-bezier(.55,.05,.3,1)}
+@keyframes pageShade{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+/* shadow the turning page casts onto the page underneath */
+.cast{position:absolute;top:0;height:100%;width:50%;pointer-events:none;opacity:0;transform:translateZ(.5px)}
+.cast.r{left:50%;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,0) 70%)}
+.cast.l{left:0;background:linear-gradient(270deg,rgba(0,0,0,.45),rgba(0,0,0,0) 70%)}
+.cast.go{animation:castFade 1s ease-out}
+@keyframes castFade{0%{opacity:.9}100%{opacity:0}}
+.btr-mag{margin-top:44px;padding:18px clamp(12px,2vw,22px) 14px;color:#1f1c18;background-color:#d9d2c5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .43 0 0 0 0 .4 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(120% 80% at 30% 20%,rgba(255,255,255,.35),rgba(0,0,0,.06))}
+.btr-mag .mag{--ar:1.25;--pw:min(36vw,calc((100vh - 340px) / 1.25),430px);padding:60px 0 100px;perspective:1400px;perspective-origin:50% 0%;background:none}
+.btr-mag .mag-book{transform:rotateX(28deg) rotateZ(-7deg) translateX(var(--tx))}
+.btr-mag .mag-book:hover{transform:rotateX(24deg) rotateZ(-6deg) translateX(var(--tx)) translateZ(10px)}
+.btr-mag .mag-shadow{background:rgba(48,36,24,.6);filter:blur(16px);transform:translateZ(-30px) translate(-16px,26px)}
+.btr-mag .stack{background:#fbf9f4}
+.btr-mag .dk-count,.btr-mag .mag-hint{color:#5d574e}
+.btr-mag .dk-bar{background:rgba(31,28,24,.18)}.btr-mag .dk-bar i{background:#c42c27}
+@media (max-width:700px) and (orientation:portrait){.btr-mag .mag{--pw:44vw;padding:40px 0 70px}}
+/* ownership tags: show on any screenshot of the work */
+:root{--tag:"© Cameron Barnwell"}
+#westwood{--tag:"© A Riot in Plaid team · Cameron Barnwell"}
+#mag{--tag:"Editorial: Georgia Boyette · Cameron Barnwell"}
+.mosaic figure{position:relative}
+.ph::after,.td-slide::after,.face::after,.mosaic figure::after,.fr-panel.film::before{content:var(--tag);position:absolute;z-index:3;font:600 10px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;color:#fff;background:rgba(17,17,17,.55);padding:4px 7px;border-radius:2px;white-space:nowrap;pointer-events:none;-webkit-user-select:none;user-select:none}
+.ph::after{top:8px;right:8px}
+.td-slide::after{right:10px;bottom:10px}
+.face::after{right:6px;bottom:6px;font-size:8px;padding:3px 5px}
+.mosaic figure::after{right:6px;bottom:6px;font-size:9px}
+.fr-panel.film::before{right:16px;top:16px}
+.mag-hint{margin:10px 0 0;font-size:13px;color:var(--pencil);text-align:center}
+.mag-rotate{display:none}
+.mag-credit{margin:14px 0 0;text-align:center;font-family:var(--hand);font-size:20px;line-height:1.3;transform:rotate(-1.5deg)}
+.mag-credit a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+@media (max-width:700px) and (orientation:portrait){.mag{--pw:46vw}.mag-rotate{display:inline}}
+@media (prefers-reduced-motion:reduce){.leaf,.mag-book,.mag-shadow{transition:none}}
+
+
+/* ---------- themed deck viewers ---------- */
+.td{margin-top:44px;padding:18px clamp(12px,2vw,22px) 14px;position:relative}
+.td .dk-head{align-items:center}
+.td-stage{position:relative;aspect-ratio:16/9;overflow:hidden;touch-action:pan-y;cursor:pointer;outline-offset:4px;user-select:none}
+.td-slide{position:absolute;inset:0;margin:0;opacity:0;pointer-events:none}
+.td-slide.cur{opacity:1;z-index:5}
+.td-slide.leaving{opacity:1;z-index:4}
+.td-slide img{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none}
+.td-hint{margin:8px 0 0;font-size:12px;opacity:.7;text-align:center}
+
+/* Nike: stadium broadcast. Slides cut in with a diagonal wipe and a volt swoosh */
+.td.nike{background:#0b0b0b;color:#f2f2f2}
+.td.nike .dk-head b{font-weight:600;letter-spacing:.06em}
+.live{display:inline-flex;align-items:center;gap:6px;background:#e10600;color:#fff;padding:2px 7px;margin-right:6px;font-size:11px}
+.live i{width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.td.nike .dk-count{font:700 15px var(--type);font-variant-numeric:tabular-nums;color:#0b0b0b;background:#e8c419;padding:3px 10px;letter-spacing:.04em}
+.td.nike .td-stage{background:#000;box-shadow:0 0 0 1px #262626}
+.td.nike .td-stage::after{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 50% 50%,transparent 60%,rgba(0,0,0,.45))}
+.td.nike .td-slide.in-f{animation:wipeF .8s cubic-bezier(.75,0,.2,1)}
+.td.nike .td-slide.in-b{animation:wipeB .8s cubic-bezier(.75,0,.2,1)}
+@keyframes wipeF{from{clip-path:polygon(120% 0,190% 0,190% 100%,100% 100%)}to{clip-path:polygon(-90% 0,190% 0,190% 100%,-110% 100%)}}
+@keyframes wipeB{from{clip-path:polygon(-110% 0,0% 0,-20% 100%,-110% 100%)}to{clip-path:polygon(-110% 0,210% 0,190% 100%,-110% 100%)}}
+.td-swoosh{position:absolute;z-index:15;top:-10%;bottom:-10%;width:9%;left:0;background:#e8c419;transform:translateX(-200%) skewX(-18deg);pointer-events:none;box-shadow:0 0 0 6px rgba(232,196,25,.25)}
+.td.nike.go-f .td-swoosh{animation:swF .8s cubic-bezier(.75,0,.2,1)}
+.td.nike.go-b .td-swoosh{animation:swB .8s cubic-bezier(.75,0,.2,1)}
+@keyframes swF{from{left:112%}to{left:-25%}}
+@keyframes swB{from{left:-25%}to{left:112%}}
+.td.nike .dk-nav button{border-color:#f2f2f2;color:#f2f2f2}
+.td.nike .dk-nav button:hover:not(:disabled){background:#e8c419;border-color:#e8c419;color:#0b0b0b}
+.td.nike .dk-bar{background:#2a2a2a}.td.nike .dk-bar i{background:#e8c419}
+
+/* Mizuno: sheets wheat-pasted onto a concrete wall, peeled back when you go back */
+.td.miz{color:#161616;background-color:#8f8c86;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .2 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(80% 70% at 40% 40%,rgba(255,255,255,.18),rgba(0,0,0,.18))}
+.td.miz .dk-head b{font-weight:700;letter-spacing:.06em}
+.td.miz .dk-count{font-family:var(--hand);font-size:22px;color:#111}
+.td.miz .td-stage{aspect-ratio:16/10.4}
+.td.miz .td-slide{inset:auto;left:50%;top:50%;width:84%;aspect-ratio:16/9;translate:-50% -50%;transform:rotate(var(--r));box-shadow:0 14px 22px -10px rgba(0,0,0,.55);background:#fff}
+.td.miz .td-slide::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.12),rgba(0,0,0,.06) 40%,rgba(255,255,255,.08) 70%,rgba(0,0,0,.08));mix-blend-mode:multiply}
+.td.miz .td-slide::before{content:"";position:absolute;z-index:2;top:-9px;left:5%;right:5%;height:20px;background:linear-gradient(rgba(236,231,218,.9),rgba(236,231,218,.9)) left/72px 20px no-repeat,linear-gradient(rgba(236,231,218,.9),rgba(236,231,218,.9)) right/72px 20px no-repeat;transform:rotate(-1.5deg)}
+.td.miz .td-slide.past{opacity:1}
+.td.miz .td-slide.cur{z-index:50}
+.td.miz .td-slide.in-f{animation:paste .65s cubic-bezier(.2,.9,.3,1)}
+@keyframes paste{from{opacity:0;transform:translateY(-7%) scale(1.09) rotate(calc(var(--r) + 5deg))}to{opacity:1;transform:rotate(var(--r))}}
+.td.miz .td-slide.out-b{z-index:60;animation:peel .65s cubic-bezier(.5,0,.75,0) forwards}
+@keyframes peel{to{opacity:0;transform:translate(38%,-34%) rotate(28deg) scale(.92)}}
+.td.miz .dk-nav button{border-color:#111;background:rgba(255,255,255,.5)}
+.td.miz .dk-bar{background:rgba(0,0,0,.2)}
+
+/* BDG Bend the Rules: kit-stripe pitch, each slide bends in like a free kick */
+.td.bdg{color:#f3eee4;background:repeating-linear-gradient(90deg,#c42a2b 0 48px,#b42326 48px 96px)}
+.td.bdg .dk-head b{font-weight:700;letter-spacing:.06em}
+.td.bdg .dk-count{font:400 14px var(--type);color:#f3eee4}
+.td.bdg .dk-count b{font:800 30px/1 var(--type);letter-spacing:-.02em;margin-right:4px}
+.td.bdg .td-stage{background:rgba(0,0,0,.18)}
+.td.bdg .td-slide{box-shadow:0 18px 30px -16px rgba(0,0,0,.6)}
+.td.bdg .td-slide.in-f{animation:bendInF .85s cubic-bezier(.3,.6,.25,1)}
+.td.bdg .td-slide.in-b{animation:bendInB .85s cubic-bezier(.3,.6,.25,1)}
+.td.bdg .td-slide.out-f{animation:bendOutF .85s cubic-bezier(.5,0,.6,.6) forwards}
+.td.bdg .td-slide.out-b{animation:bendOutB .85s cubic-bezier(.5,0,.6,.6) forwards}
+@keyframes bendInF{0%{transform:translate(105%,40%) rotate(24deg) scale(.45)}55%{transform:translate(32%,-14%) rotate(9deg) scale(.8)}100%{transform:none}}
+@keyframes bendInB{0%{transform:translate(-105%,40%) rotate(-24deg) scale(.45)}55%{transform:translate(-32%,-14%) rotate(-9deg) scale(.8)}100%{transform:none}}
+@keyframes bendOutF{to{transform:translate(-95%,30%) rotate(-20deg) scale(.5)}}
+@keyframes bendOutB{to{transform:translate(95%,30%) rotate(20deg) scale(.5)}}
+.td-arc{position:absolute;inset:0;width:100%;height:100%;z-index:12;pointer-events:none;fill:none;stroke:#f3eee4;opacity:0}
+.td-arc path{stroke-width:3;stroke-dasharray:6 7;vector-effect:non-scaling-stroke}
+.td.bdg.go-f .td-arc{animation:arc .9s ease-out}
+.td.bdg.go-b .td-arc{animation:arc .9s ease-out;transform:scaleX(-1)}
+@keyframes arc{0%{opacity:0}20%{opacity:.9}100%{opacity:0}}
+.td.bdg .dk-nav button{border-color:#f3eee4;color:#f3eee4}
+.td.bdg .dk-nav button:hover:not(:disabled){background:#f3eee4;color:#c42a2b}
+.td.bdg .dk-bar{background:rgba(243,238,228,.3)}.td.bdg .dk-bar i{background:#f3eee4}
+@media (prefers-reduced-motion:reduce){.td-slide{animation:none!important}.td-swoosh,.td-arc{display:none}}
+
+/* playing history timeline */
+.history{padding-block:0 70px}
+.history h2{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--ink)}
+.tl li{position:relative;display:flex;flex-direction:column;gap:4px;min-width:0;padding:24px 14px 8px;border-left:1px solid var(--rule)}
+.tl li:first-child{border-left:0;padding-left:0}
+.tl li::before{content:"";position:absolute;top:-5px;left:14px;width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.tl li:first-child::before{left:0}
+.tl li.offer::before{background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tl .yr{font-size:clamp(22px,2.2vw,30px);font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tl b{font-size:16px;font-weight:600;line-height:1.25;margin-top:6px}
+.tl .lvl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--pencil)}
+.tl .tl-note{font-size:18px;margin-top:6px;transform:rotate(-2deg);transform-origin:left}
+.record-grid:has(> div:only-child){grid-template-columns:minmax(0,1fr)}
+@media (max-width:860px){
+  .tl{grid-template-columns:minmax(0,1fr);border-top:0;border-left:1px solid var(--ink);margin-left:4px}
+  .tl li,.tl li:first-child{border-left:0;padding:0 0 28px 22px}
+  .tl li::before,.tl li:first-child::before{top:6px;left:-5px}
+}
+/* record (experience) */
+.record{padding-block:20px 120px}
+.record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.record h2{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.record ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.record li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:clamp(17px,1.7vw,21px)}
+.record li span{color:var(--pencil);font-size:15px}
+
+/* contact sheet */
+.contact{padding-bottom:100px}
+.contact h2{margin:14px 0 28px}
+.rows{display:grid;border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule);font-size:clamp(18px,2.2vw,28px)}
+.row b{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--pencil)}
+.row span,.row a{min-width:0;overflow-wrap:anywhere}
+.cbtn{font:600 13px var(--type);padding:7px 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.cbtn:hover{background:var(--ink);color:var(--sheet)}
+.toast{font-family:var(--hand);font-size:18px;min-height:1.4em;margin-top:12px}
+.sig-end{position:absolute;right:clamp(18px,4vw,60px);bottom:26px;font-family:var(--hand);font-size:clamp(34px,4vw,56px);transform:rotate(-7deg)}
+footer{border-top:1px solid var(--rule);padding-block:20px;font-size:13px;color:var(--pencil)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .hero{height:220vh}
+  .stage{height:auto;padding-bottom:10px;display:flex;flex-direction:column;align-items:center}
+  .a-left,.a-right2{display:none!important}
+  .card{position:relative;left:auto;top:auto;transform:none;margin:14px auto 0;width:min(64vw,300px,calc((100svh - 300px) * 704 / 1240))}
+  .ghost{display:none}
+  .name-tag{position:relative;left:auto;top:auto;transform:none;margin-top:18px}
+  .anno{position:relative;inset:auto;max-width:none;text-align:center;margin:10px auto 0;display:block}
+  .anno .ink{display:none}
+  .a-dims{order:-1;position:relative;left:auto;top:auto;text-align:center;margin:0;font-size:15px}
+  .a-left,.a-right,.a-right2{background:none;padding:0}
+  .a-sign{transform:rotate(-5deg)}
+  .intro-grid,.record-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .contents a{grid-template-columns:44px minmax(0,1fr);row-gap:2px}
+  .contents a span:nth-of-type(2){grid-column:2}
+  .contents a span:last-child{display:none}
+  .file-head{grid-template-columns:auto minmax(0,1fr)}
+  .span-7,.span-5,.span-4,.span-6,.span-8{grid-column:span 12}
+  .push{margin-top:0}
+  .specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .file-top{grid-template-columns:minmax(0,1fr);gap:12px}
+  .file-top p{justify-self:start}
+  .ph.half{grid-column:span 12}
+  .grid{row-gap:48px}
+  .row{grid-template-columns:minmax(0,1fr) auto}
+  .row b{grid-column:1/-1}
+  .sig-end{position:static;display:block;margin-top:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .ink path,.ink ellipse{stroke-dashoffset:0}
+  .write{clip-path:none}
+  .tile{transform:none!important}
+  .hero{height:auto}
+  .hero-pin{position:relative;top:auto;height:auto;padding-block:40px}
+  .cue{display:none}
+}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="who" href="#top">Cameron Barnwell</a>
+    <nav aria-label="Sections"><a href="#files">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero" aria-label="Introduction">
+ <div class="hero-pin" id="heroPin">
+  <div class="stage" id="stage">
+    <div class="ghost l" id="ghostL" aria-hidden="true"><div class="copy-img"></div></div>
+    <div class="ghost r" id="ghostR" aria-hidden="true"><div class="copy-img"></div></div>
+
+    <div class="card" role="img" aria-label="Portrait of Cameron Barnwell, his face covered by a grid of photos from his projects">
+      <div class="copy-img"></div>
+      <div class="tiles" id="tiles"></div>
+    </div>
+
+    <div class="name-tag">
+      <h1>Cameron Barnwell</h1>
+      <p>Fashion Marketing, SCAD · Class of March 2028</p>
+    </div>
+
+    <div class="anno a-dims hand write d1">portrait · 704 × 1240 px<br><span style="font-size:.8em">face made of my life + my work</span></div>
+    <div class="anno a-left hand"><span class="write d2" style="display:inline-block">athlete first.<br>then the brand side.</span>
+      <svg class="ink" viewBox="0 0 200 80" preserveAspectRatio="none" style="left:100%;top:10px;width:70px;height:40px"><path class="d2" pathLength="1" d="M4 30 C 60 10, 120 10, 190 40 M176 30 L190 40 L174 48"/></svg>
+    </div>
+    <div class="anno a-right2 hand"><span class="write d4" style="display:inline-block">contact:<br>cameronbarnwell8@gmail.com<br>404-683-7212</span></div>
+    <div class="anno a-sign hand write d5" aria-hidden="true">Cameron B.</div>
+  </div>
+  <span class="cue" id="cue" aria-hidden="true">Scroll ↓</span>
+ </div>
+</section>
+
+<section class="intro wrap" id="about">
+  <div class="intro-grid">
+    <div class="side">
+      <div><span>Studying</span>Fashion Marketing, SCAD</div>
+      <div><span>Graduating</span>March 2028</div>
+      <div><span>Based in</span>Savannah, GA</div>
+      <div><span>Focus</span>Content, creative production, athlete and brand marketing</div>
+      <div><span>Open to</span>Summer 2027 internships</div>
+    </div>
+    <p>From rec league to Spain to college soccer, now playing in the UPSL. Fashion marketing at SCAD. Content and campaigns for the game, concepted and produced with a player's eye.</p>
+  </div>
+</section>
+
+<section class="history wrap" aria-label="Playing history">
+  <h2>Playing history</h2>
+  <ol class="tl"><li><span class="yr">2008–18</span><b>Legacy Park Recreational League</b><span class="lvl">Rec league</span><span class="tl-note hand">where it started</span></li><li><span class="yr">2018–22</span><b>Southern Soccer Academy</b><span class="lvl">Club academy</span></li><li><span class="yr">2023</span><b>Eture Gap Year Program · Canet CF</b><span class="lvl">Spain</span><span class="tl-note hand">a year abroad</span></li><li><span class="yr">2023–24</span><b>CCBC Essex</b><span class="lvl">Junior college</span><span class="tl-note hand">region champions</span></li><li class="offer"><span class="yr">2024</span><b>Southern Union State CC</b><span class="lvl">Full-ride scholarship offer</span><span class="tl-note hand">decommitted to focus on school</span></li><li><span class="yr">2026</span><b>SCAD</b><span class="lvl">NAIA</span></li><li><span class="yr">Now</span><b>United Premier Soccer League</b><span class="lvl">UPSL</span><span class="tl-note hand">full focus: career + the game</span></li></ol>
+</section>
+
+<section class="record wrap" aria-label="Work experience">
+  <div class="record-grid">
+    <div><h2>Off the pitch</h2><ul><li>Mahjong-Minded, Freelance Print Production Designer <span>2026–</span></li><li>Nike, Sales Associate <span>2025</span></li><li>Sephora, Beauty Advisor <span>2022–23</span></li></ul></div>
+  </div>
+</section>
+
+<section class="contents wrap" id="files">
+  <h2>Files</h2>
+  <ol>
+    <li><a href="#nike"><span>01</span>T90 &amp; LV8<span>Nike Football</span><span>Spring 2026</span></a></li>
+    <li><a href="#mizuno"><span>02</span>Mizuno Concrete<span>Mizuno</span><span>Summer 2026</span></a></li>
+    <li><a href="#westwood"><span>03</span>A Riot in Plaid<span>Vivienne Westwood</span><span>Spring 2026</span></a></li>
+    <li><a href="#bdg"><span>04</span>Bend the Rules<span>BDG × Urban Outfitters</span><span>SS27</span></a></li>
+  </ol>
+</section>
+
+<div class="wrap">
+
+<!-- FILE 01 -->
+<article class="file" id="nike"><div class="sheet">
+  <div class="file-head"><span class="label">File 01</span><span><b>Client</b>Nike Football</span><span><b>When</b>Spring 2026</span><span><b>Role</b>Concept, creative direction, styling, BTS content</span></div>
+  <div class="file-top"><h2 class="H">T90 &amp; LV8</h2><p>"Poetry in Motion." A full mock campaign, from storyboard to final ad.</p></div>
+  <div class="grid">
+    <figure class="ph half reveal"><img src="img/nike-kick.jpg" alt="Player striking a yellow Nike ball, shot from below"><svg class="ink" viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse class="d1" pathLength="1" cx="40" cy="47" rx="19" ry="12"/></svg><span class="note write d2" style="left:0;top:-32px">shot from the ground up</span></figure>
+    <figure class="ph half reveal"><img src="img/nike-poster.jpg" alt="Poster: Nike Football T90 and LV8"><span class="note write d2" style="right:0;top:-32px">T90 = precision · LV8 = speed</span></figure>
+    <figure class="ph wide reveal"><img src="img/nike-header.jpg" alt="Player balancing the ball on his head in Daffin Park"><span class="note write d1" style="left:0;top:-32px">Daffin Park · 4.19</span></figure>
+  </div>
+  <div class="strip-label"><b>Behind the scenes</b><span>Daffin Park, Savannah</span></div>
+  <div class="grid bts">
+    <figure class="ph half reveal"><video class="btsv" muted loop playsinline preload="none" poster="img/nike-bts-9.jpg" data-src="img/nike-bts-9.mp4"></video><span class="note write d1" style="left:0;top:-32px">BTS · take 09</span><figcaption>Juggling warm-up</figcaption></figure>
+    <figure class="ph half reveal"><video class="btsv" muted loop playsinline preload="none" poster="img/nike-bts-10.jpg" data-src="img/nike-bts-10.mp4"></video><span class="note write d2" style="right:0;top:-32px">BTS · take 10</span><figcaption>Volley take</figcaption></figure>
+  </div>
+  <div class="td nike" data-tdeck="nike" aria-roledescription="carousel" aria-label="Nike Football deck, 22 slides">
+    <div class="dk-head"><b><span class="live"><i></i>Live</span> T90 &amp; LV8 · the full deck</b><span class="dk-count" aria-live="polite"></span></div>
+    <div class="td-stage" tabindex="0"><figure class="td-slide"><img data-src="img/decks/nike/p-01.jpg" alt="Nike Football deck, slide 1 of 22" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/nike/p-02.jpg" alt="Nike Football deck, slide 2 of 22" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/nike/p-03.jpg" alt="Nike Football deck, slide 3 of 22" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/nike/p-04.jpg" alt="Nike Football deck, slide 4 of 22" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/nike/p-05.jpg" alt="Nike Football deck, slide 5 of 22" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/nike/p-06.jpg" alt="Nike Football deck, slide 6 of 22" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/nike/p-07.jpg" alt="Nike Football deck, slide 7 of 22" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/nike/p-08.jpg" alt="Nike Football deck, slide 8 of 22" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/nike/p-09.jpg" alt="Nike Football deck, slide 9 of 22" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/nike/p-10.jpg" alt="Nike Football deck, slide 10 of 22" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/nike/p-11.jpg" alt="Nike Football deck, slide 11 of 22" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/nike/p-12.jpg" alt="Nike Football deck, slide 12 of 22" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/nike/p-13.jpg" alt="Nike Football deck, slide 13 of 22" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/nike/p-14.jpg" alt="Nike Football deck, slide 14 of 22" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/nike/p-15.jpg" alt="Nike Football deck, slide 15 of 22" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/nike/p-16.jpg" alt="Nike Football deck, slide 16 of 22" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/nike/p-17.jpg" alt="Nike Football deck, slide 17 of 22" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/nike/p-18.jpg" alt="Nike Football deck, slide 18 of 22" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/nike/p-19.jpg" alt="Nike Football deck, slide 19 of 22" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/nike/p-20.jpg" alt="Nike Football deck, slide 20 of 22" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/nike/p-21.jpg" alt="Nike Football deck, slide 21 of 22" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/nike/p-22.jpg" alt="Nike Football deck, slide 22 of 22" draggable="false"></figure><span class="td-swoosh" aria-hidden="true"></span></div>
+    <div class="dk-nav"><button type="button" class="dk-prev" aria-label="Previous slide">←</button><div class="dk-bar"><i></i></div><button type="button" class="dk-next" aria-label="Next slide">→</button></div>
+    <p class="td-hint">Click, tap or swipe · broadcast replay</p>
+  </div>
+  <dl class="specs"><div><dt>Crew</dt><dd>Drew, Talbot</dd></div><div><dt>Location</dt><dd>Savannah, GA</dd></div><div><dt>Statement</dt><dd>Poetry in Motion</dd></div><div><dt>Output</dt><dd>Poster, web, ad</dd></div></dl>
+</div></article>
+
+<!-- FILE 02 -->
+<article class="file" id="mizuno"><div class="sheet">
+  <div class="file-head"><span class="label">File 02</span><span><b>Client</b>Mizuno</span><span><b>When</b>Summer 2026</span><span><b>Role</b>Brand, trend and market strategy</span></div>
+  <div class="file-top"><h2 class="H">Mizuno Concrete</h2><p>Mizuno's K-Leather heritage, taken off the grass and onto concrete.</p></div>
+  <div class="grid">
+    <figure class="ph wide reveal"><img src="img/miz/cleat-b.jpg" alt="Mizuno Morelia cleat in white and blue on a glass plinth with smoke" style="aspect-ratio:21/9"><span class="note write d1" style="left:0;top:-32px">K-Leather + volleyball-grade rubber</span></figure>
+    <figure class="ph half land reveal"><img src="img/miz/pricemap.jpg" alt="Competitive price map showing Mizuno Concrete in the empty premium street quadrant"><svg class="ink" viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse class="d1" pathLength="1" cx="72" cy="36" rx="17" ry="17"/></svg><span class="note write d2" style="left:0;top:-32px">the white space · $160–220</span><figcaption>Competitive price map</figcaption></figure>
+    <figure class="ph half land reveal"><img src="img/miz/b-4.jpg" alt="Assortment plan: 8-style capsule with retail price, cost and markup"><span class="note write d2" style="right:0;top:-32px">8 styles · ~71% markup</span><figcaption>Assortment plan</figcaption></figure>
+    <figure class="ph wide reveal"><img src="img/miz/b-3.jpg" alt="Six-month DTC-first product launch plan"><span class="note write d1" style="left:0;top:-32px">DTC first · 500-unit founder's drop</span><figcaption>Launch plan</figcaption></figure>
+  </div>
+  <div class="td miz" data-tdeck="miz" aria-roledescription="carousel" aria-label="Mizuno Concrete deck, 19 slides">
+    <div class="dk-head"><b>Pasted up · the full case study</b><span class="dk-count" aria-live="polite"></span></div>
+    <div class="td-stage" tabindex="0"><figure class="td-slide"><img data-src="img/decks/miz1/p-01.jpg" alt="Mizuno Concrete deck, slide 1 of 19" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/miz1/p-02.jpg" alt="Mizuno Concrete deck, slide 2 of 19" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/miz1/p-03.jpg" alt="Mizuno Concrete deck, slide 3 of 19" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/miz1/p-04.jpg" alt="Mizuno Concrete deck, slide 4 of 19" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/miz1/p-05.jpg" alt="Mizuno Concrete deck, slide 5 of 19" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/miz1/p-06.jpg" alt="Mizuno Concrete deck, slide 6 of 19" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/miz1/p-07.jpg" alt="Mizuno Concrete deck, slide 7 of 19" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/miz1/p-08.jpg" alt="Mizuno Concrete deck, slide 8 of 19" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/miz1/p-09.jpg" alt="Mizuno Concrete deck, slide 9 of 19" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/miz1/p-10.jpg" alt="Mizuno Concrete deck, slide 10 of 19" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/miz1/p-11.jpg" alt="Mizuno Concrete deck, slide 11 of 19" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/miz1/p-12.jpg" alt="Mizuno Concrete deck, slide 12 of 19" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/miz1/p-13.jpg" alt="Mizuno Concrete deck, slide 13 of 19" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/miz2/p-1.jpg" alt="Mizuno Concrete deck, slide 14 of 19" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/miz2/p-2.jpg" alt="Mizuno Concrete deck, slide 15 of 19" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/miz2/p-3.jpg" alt="Mizuno Concrete deck, slide 16 of 19" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/miz2/p-4.jpg" alt="Mizuno Concrete deck, slide 17 of 19" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/miz2/p-5.jpg" alt="Mizuno Concrete deck, slide 18 of 19" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/miz2/p-6.jpg" alt="Mizuno Concrete deck, slide 19 of 19" draggable="false"></figure></div>
+    <div class="dk-nav"><button type="button" class="dk-prev" aria-label="Previous slide">←</button><div class="dk-bar"><i></i></div><button type="button" class="dk-next" aria-label="Next slide">→</button></div>
+    <p class="td-hint">Click, tap or swipe to paste the next sheet</p>
+  </div>
+  <dl class="specs"><div><dt>Course</dt><dd>FASM 245 · Prof. Keys</dd></div><div><dt>Year-1 target</dt><dd>$3.2M US revenue</dd></div><div><dt>Target</dt><dd>The Concrete Baller, 18–26</dd></div><div><dt>Output</dt><dd>2-part case study</dd></div></dl>
+</div></article>
+
+<!-- FILE 03: film plays through on arrival, then swipes to stills + bio -->
+<section class="film-room" id="westwood" aria-label="A Riot in Plaid, Vivienne Westwood">
+  <div class="fr-track">
+    <div class="fr-panel film">
+      <video id="riotV" muted playsinline preload="none" poster="img/riot-poster.jpg" data-src="img/riot-film.mp4"></video>
+      <div class="fr-top"><span>File 03 · Vivienne Westwood</span><span id="riotTime">0:00 / 1:15</span></div>
+      <div class="fr-bottom">
+        <h2 class="H">A Riot in Plaid</h2>
+        <div class="fr-btns"><button class="sound" type="button" id="riotSound">Sound on</button><button class="sound" type="button" id="riotSkip">Stills + bio →</button></div>
+      </div>
+      <div class="fr-bar"><i id="riotBar"></i></div>
+    </div>
+    <div class="fr-panel stills" aria-label="Stills and credits">
+      <div class="bio">
+        <div>
+          <span class="label">File 03</span>
+          <h2 class="H" style="margin-top:16px">A Riot in Plaid</h2>
+          <p>Vivienne Westwood editorial and fashion film. Break, don't fade.</p>
+        </div>
+        <dl class="specs"><div><dt>Role</dt><dd>Content production, pre + post</dd></div><div><dt>Course</dt><dd>FASM 210, Spring 2026</dd></div><div><dt>Director</dt><dd>Aidan Grubman</dd></div><div><dt>Team</dt><dd>10 people</dd></div><div><dt>Editorial</dt><dd>Georgia Boyette</dd></div></dl>
+        <div class="fr-btns"><button class="sound" type="button" id="riotReplay">← Replay film</button></div>
+      </div>
+      <div class="mosaic">
+        <figure class="big"><img src="img/vw-group-xl.jpg" alt="Three models under a brick arch at night, one holding a red bat"></figure>
+        <figure><img src="img/vw-cover.jpg" alt="Model in plaid leaning on a wrecked red car"></figure>
+        <figure><img src="img/vw-detail.jpg" alt="Detail of a tartan kilt, rings and a bottle"></figure>
+        <figure><img src="img/vw-lean.jpg" alt="Two models leaning out of a car door"></figure>
+        <figure><img src="img/vw-fire.jpg" alt="Behind the scenes: monitor beside a bonfire"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wrap vw-mag"><div class="sheet">
+  <div class="dk-head"><b>The editorial · designed by Georgia Boyette</b><span class="dk-count" id="magCount" aria-live="polite">Cover</span></div>
+  <div class="mag" id="mag" tabindex="0" aria-roledescription="magazine" aria-label="A Riot in Plaid editorial by Georgia Boyette, 50 pages. Use the arrow keys to turn pages.">
+    <div class="mag-book" id="magBook"></div>
+  </div>
+  <div class="dk-nav"><button type="button" id="magPrev" aria-label="Previous page">←</button><div class="dk-bar"><i id="magBar"></i></div><button type="button" id="magNext" aria-label="Next page">→</button></div>
+  <p class="mag-hint">Click, tap or swipe to turn the page<span class="mag-rotate"> · turn your phone sideways for the full spread</span></p>
+  <p class="mag-credit">Editorial designed by <a href="https://www.instagram.com/unrulyyfemme" target="_blank" rel="noopener">Georgia Boyette</a> · vibe coded by Cameron with Claude</p>
+</div></div>
+
+<!-- FILE 04 -->
+<article class="file" id="bdg"><div class="sheet">
+  <div class="file-head"><span class="label">File 04</span><span><b>Client</b>BDG × Urban Outfitters</span><span><b>When</b>SS27 · Women's</span><span><b>Role</b>Concept, trend and product development</span></div>
+  <div class="file-top"><h2 class="H">Bend the Rules</h2><p>Bend It Like Beckham meets the 2027 Women's World Cup: a costed, tech-packed women's denim line for BDG.</p></div>
+  <div class="grid">
+    <figure class="ph wide reveal"><img src="img/series/fin-concept.jpg" alt="Seasonal concept collage: Bend It Like Beckham, Copacabana and the 2027 Women's World Cup"><span class="note write d1" style="left:0;top:-32px">final of a four-part series · A on all four</span></figure>
+    <figure class="ph half land reveal"><img src="img/series/fin-line.jpg" alt="The Match-Day Line: line sheet of five tops and four denim bottoms with retail prices"><span class="note write d2" style="left:0;top:-32px">9 pieces · $29–$88</span><figcaption>Line sheet</figcaption></figure>
+    <figure class="ph half land reveal"><img src="img/series/fin-render.jpg" alt="Look 1, The Bench: barrel jeans with the Bend Line print on the back pockets, shot pitch-side at dusk"><svg class="ink" viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse class="d1" pathLength="1" cx="56" cy="62" rx="12" ry="16"/></svg><span class="note write d2" style="right:0;top:-32px">Bend Line print · back pockets</span><figcaption>Look 1 on model</figcaption></figure>
+    <figure class="ph wide reveal"><img src="img/series/fin-launch.jpg" alt="The Kickoff Plan: go-to-market for the 2027 Women's World Cup"><span class="note write d1" style="left:0;top:-32px">$88 retail · launch at the World Cup</span><figcaption>Go-to-market</figcaption></figure>
+  </div>
+  <div class="btr-mag">
+    <div class="dk-head"><b>The editorial · The product issue</b><span class="dk-count" id="mag2Count" aria-live="polite">Cover</span></div>
+    <div class="mag" id="mag2" tabindex="0" aria-roledescription="magazine" aria-label="Bend the Rules editorial, the product issue, 20 pages. Use the arrow keys to turn pages.">
+      <div class="mag-book" id="mag2Book"></div>
+    </div>
+    <div class="dk-nav"><button type="button" id="mag2Prev" aria-label="Previous page">←</button><div class="dk-bar"><i id="mag2Bar"></i></div><button type="button" id="mag2Next" aria-label="Next page">→</button></div>
+    <p class="mag-hint">Click, tap or swipe to turn the page<span class="mag-rotate"> · turn your phone sideways for the full spread</span></p>
+  </div>
+  <div class="td bdg" data-tdeck="bdg" aria-roledescription="carousel" aria-label="Bend the Rules, final product development deck, 28 slides">
+    <div class="dk-head"><b>Bend the Rules · the full deck</b><span class="dk-count" aria-live="polite"></span></div>
+    <div class="td-stage" tabindex="0"><figure class="td-slide"><img data-src="img/decks/s4/p-01.jpg" alt="Bend the Rules, final product development deck, slide 1 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-02.jpg" alt="Bend the Rules, final product development deck, slide 2 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-03.jpg" alt="Bend the Rules, final product development deck, slide 3 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-04.jpg" alt="Bend the Rules, final product development deck, slide 4 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-05.jpg" alt="Bend the Rules, final product development deck, slide 5 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-06.jpg" alt="Bend the Rules, final product development deck, slide 6 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-07.jpg" alt="Bend the Rules, final product development deck, slide 7 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-08.jpg" alt="Bend the Rules, final product development deck, slide 8 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-09.jpg" alt="Bend the Rules, final product development deck, slide 9 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-10.jpg" alt="Bend the Rules, final product development deck, slide 10 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-11.jpg" alt="Bend the Rules, final product development deck, slide 11 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-12.jpg" alt="Bend the Rules, final product development deck, slide 12 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-13.jpg" alt="Bend the Rules, final product development deck, slide 13 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-14.jpg" alt="Bend the Rules, final product development deck, slide 14 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-15.jpg" alt="Bend the Rules, final product development deck, slide 15 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-16.jpg" alt="Bend the Rules, final product development deck, slide 16 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-17.jpg" alt="Bend the Rules, final product development deck, slide 17 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-18.jpg" alt="Bend the Rules, final product development deck, slide 18 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-19.jpg" alt="Bend the Rules, final product development deck, slide 19 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-20.jpg" alt="Bend the Rules, final product development deck, slide 20 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-21.jpg" alt="Bend the Rules, final product development deck, slide 21 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-22.jpg" alt="Bend the Rules, final product development deck, slide 22 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-23.jpg" alt="Bend the Rules, final product development deck, slide 23 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-24.jpg" alt="Bend the Rules, final product development deck, slide 24 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-25.jpg" alt="Bend the Rules, final product development deck, slide 25 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-26.jpg" alt="Bend the Rules, final product development deck, slide 26 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-27.jpg" alt="Bend the Rules, final product development deck, slide 27 of 28" draggable="false"></figure><figure class="td-slide"><img data-src="img/decks/s4/p-28.jpg" alt="Bend the Rules, final product development deck, slide 28 of 28" draggable="false"></figure><svg class="td-arc" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M96 92 Q 62 -18 4 46"/></svg></div>
+    <div class="dk-nav"><button type="button" class="dk-prev" aria-label="Previous slide">←</button><div class="dk-bar"><i></i></div><button type="button" class="dk-next" aria-label="Next slide">→</button></div>
+    <p class="td-hint">Click, tap or swipe to take the free kick</p>
+  </div>
+  <dl class="specs"><div><dt>Course</dt><dd>FASM 310 · Prof. Marissa Maximo</dd></div><div><dt>Series</dt><dd>Final of a four-part series · A on all four parts</dd></div><div><dt>Edition</dt><dd>Product development, revised from professor feedback</dd></div><div><dt>Target</dt><dd>College students into soccer, on and off the pitch</dd></div><div><dt>Output</dt><dd>Research, concept, print, CADs, tech pack, costing, launch</dd></div></dl>
+</div></article>
+
+
+</div>
+
+
+
+<section class="contact wrap" id="contact">
+  <div class="sheet">
+    <span class="label">Contact</span>
+    <h2 class="H">Let's work together</h2>
+    <div class="rows">
+      <div class="row"><b>Email</b><span id="email">cameronbarnwell8@gmail.com</span><button class="cbtn" type="button" data-copy="email">Copy</button></div>
+      <div class="row"><b>Phone</b><span id="phone">404-683-7212</span><button class="cbtn" type="button" data-copy="phone">Copy</button></div>
+      <div class="row"><b>LinkedIn</b><a href="https://www.linkedin.com/in/cameron-barnwell-795626327" target="_blank" rel="noopener">linkedin.com/in/cameron-barnwell</a><span></span></div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="sig-end" aria-hidden="true">Cameron B.</div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Cameron Barnwell</span><span>Savannah, GA</span></div></footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
+
+  // face grid: [row, col] cells (5x5), shaped like a stepped block over the face
+  var cells=[[1,5],[2,2],[2,3],[2,4],[2,5],[3,2],[3,3],[3,4],[3,5],[4,2],[4,3],[4,4],[4,5],[5,1],[5,2],[5,3],[5,4]];
+  var tiles=document.getElementById('tiles'),tileEls=[];
+  cells.forEach(function(c,k){
+    var d=document.createElement('div');d.className='tile';d.style.gridRow=c[0];d.style.gridColumn=c[1];d.style.setProperty('--i',k);
+    var n=('0'+(k+1)).slice(-2);
+    d.innerHTML='<img src="img/tile-'+n+'.jpg" alt="">';
+    // each tile gets its own escape direction
+    var ang=Math.atan2(c[0]-3.2,c[1]-3.4)+(Math.random()-.5)*.6;
+    d._vx=Math.cos(ang);d._vy=Math.sin(ang);d._r=(Math.random()-.5)*40;
+    tiles.appendChild(d);tileEls.push(d);
+  });
+  requestAnimationFrame(function(){document.documentElement.classList.add('loaded')});
+  setTimeout(function(){document.getElementById('stage').classList.add('in')},reduce?0:900);
+
+  // ink draws in when a sheet section comes into view
+  var targets=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.35});
+    targets.forEach(function(t){io.observe(t)});
+  } else targets.forEach(function(t){t.classList.add('in')});
+
+  // scroll: tiles scatter off the face, ghost copies drift apart
+  var gl=document.getElementById('ghostL'),gr=document.getElementById('ghostR'),ticking=false;
+  var hero=document.getElementById('hero'),pin=document.getElementById('heroPin'),cue=document.getElementById('cue');
+  function tick(){
+    ticking=false;
+    // progress through the pinned hero: 0 at top, 1 when the scatter is finished
+    var r=hero.getBoundingClientRect(),run=hero.offsetHeight-pin.offsetHeight;
+    var p=clamp(-r.top/Math.max(run*.85,1),0,1),e=p*p*(3-2*p);
+    var fade=1-clamp((p-.55)/.4,0,1);
+    tileEls.forEach(function(t){
+      t.style.setProperty('--tx',(t._vx*e*900)+'px');
+      t.style.setProperty('--ty',(t._vy*e*900+e*160)+'px');
+      t.style.setProperty('--tr',(t._r*e*1.6)+'deg');
+      t.style.setProperty('--to',fade.toFixed(3));
+    });
+    gl.style.transform='translateX('+(-e*140)+'px)';gr.style.transform='translateX('+(e*140)+'px)';
+    cue.style.setProperty('--cue',(1-clamp(p/.15,0,1)).toFixed(2));
+  }
+  if(!reduce){var go=function(){if(!ticking){ticking=true;requestAnimationFrame(tick)}};window.addEventListener('scroll',go,{passive:true});window.addEventListener('resize',go);tick()}
+
+  // drag-to-scroll strips on desktop
+  document.querySelectorAll('.strip').forEach(function(s){
+    var down=false,sx=0,sl=0;
+    s.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=s.scrollLeft;s.style.scrollSnapType='none';s.style.cursor='grabbing'});
+    window.addEventListener('pointerup',function(){if(!down)return;down=false;s.style.scrollSnapType='';s.style.cursor=''});
+    s.addEventListener('pointermove',function(e){if(down){e.preventDefault();s.scrollLeft=sl-(e.clientX-sx)}});
+    s.querySelectorAll('img').forEach(function(i){i.draggable=false});
+  });
+
+  // Westwood: play through when the section lands, then swipe to stills + bio
+  (function(){
+    var room=document.getElementById('westwood'),v=document.getElementById('riotV');
+    var tl=document.getElementById('riotTime'),bar=document.getElementById('riotBar'),snd=document.getElementById('riotSound');
+    function fmt(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
+    function swipe(on){room.classList.toggle('swiped',on);if(on){v.pause();room.classList.remove('playing')}}
+    var vis=false;
+    function play(){if(room.classList.contains('swiped'))return;
+      if(v.currentSrc){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});return}
+      window.__loadVid(v).then(function(){if(vis&&!room.classList.contains('swiped')){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}})}
+    v.addEventListener('play',function(){room.classList.add('playing')});
+    v.addEventListener('pause',function(){room.classList.remove('playing')});
+    v.addEventListener('timeupdate',function(){var d=v.duration||75.3;tl.textContent=fmt(v.currentTime)+' / '+fmt(d);bar.style.width=(v.currentTime/d*100)+'%'});
+    v.addEventListener('ended',function(){swipe(true)});
+    snd.addEventListener('click',function(){v.muted=!v.muted;snd.textContent=v.muted?'Sound on':'Sound off';play()});
+    document.getElementById('riotSkip').addEventListener('click',function(){swipe(true)});
+    document.getElementById('riotReplay').addEventListener('click',function(){swipe(false);v.currentTime=0;setTimeout(play,700)});
+    if(reduce){v.setAttribute('controls','');return}
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){es.forEach(function(e){
+        vis=e.intersectionRatio>=.3;if(e.intersectionRatio>=.6)play(); else if(e.intersectionRatio<.3&&!v.paused)v.pause();
+      })},{threshold:[0,.3,.6,1]}).observe(room);
+    }
+  })();
+
+  // Nike BTS clips: play silently while on screen, tap for sound
+  (function(){
+    var vs=[].slice.call(document.querySelectorAll('.btsv'));
+    function pl(v){if(v.currentSrc){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else window.__loadVid(v).then(function(){if(v._vis){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}})}
+    vs.forEach(function(v){v.addEventListener('click',function(){v.muted=!v.muted;v._vis=true;pl(v)})});
+    if(reduce){vs.forEach(function(v){v.setAttribute('controls','')});return}
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;v._vis=e.isIntersecting;if(e.isIntersecting)pl(v);else v.pause()})},{threshold:.5});
+      vs.forEach(function(v){io.observe(v)});
+    }
+  })();
+
+  // swipeable decks: swipe/scroll, arrows, keyboard, drag
+  document.querySelectorAll('[data-deck]').forEach(function(d){
+    var view=d.querySelector('.dk-view'),slides=view.children,n=slides.length;
+    var cnt=d.querySelector('.dk-count'),bar=d.querySelector('.dk-bar i'),prev=d.querySelector('.dk-prev'),next=d.querySelector('.dk-next');
+    function idx(){return Math.round(view.scrollLeft/Math.max(view.clientWidth,1))}
+    function go(i){i=Math.max(0,Math.min(n-1,i));view.scrollTo({left:i*view.clientWidth,behavior:reduce?'auto':'smooth'})}
+    function upd(){var i=idx();cnt.textContent=(i+1)+' / '+n;bar.style.width=((i+1)/n*100)+'%';prev.disabled=i===0;next.disabled=i===n-1;
+      for(var k=i;k<=Math.min(n-1,i+2);k++){var im=slides[k].querySelector('img');if(im.loading==='lazy')im.loading='eager'}}
+    prev.addEventListener('click',function(){go(idx()-1)});next.addEventListener('click',function(){go(idx()+1)});
+    view.addEventListener('scroll',function(){window.requestAnimationFrame(upd)},{passive:true});
+    view.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1)}});
+    var down=false,sx=0,sl=0,moved=0;
+    view.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=0;sx=e.clientX;sl=view.scrollLeft;view.classList.add('drag')});
+    window.addEventListener('pointermove',function(e){if(!down)return;moved=e.clientX-sx;view.scrollLeft=sl-moved});
+    window.addEventListener('pointerup',function(){if(!down)return;down=false;view.classList.remove('drag');var i=Math.round(sl/view.clientWidth);go(Math.abs(moved)>60?i+(moved<0?1:-1):i)});
+    window.addEventListener('resize',function(){go(idx())});
+    upd();
+  });
+
+  // Westwood editorial: page-turning magazine
+  function initMag(id,dir,N){
+    var book=document.getElementById(id+'Book'),wrap=document.getElementById(id);if(!book)return;
+    var L=N/2,cur=0,pages=[];for(var k=1;k<=N;k++)pages.push('img/'+dir+'/pg-'+('0'+k).slice(-2)+'.jpg');
+    var sh=document.createElement('div');sh.className='mag-shadow';book.appendChild(sh);
+    var stL=document.createElement('div'),stR=document.createElement('div');stL.className='stack l';stR.className='stack r';book.appendChild(stL);book.appendChild(stR);
+    var cR=document.createElement('div'),cL=document.createElement('div');cR.className='cast r';cL.className='cast l';
+    var leaves=[];
+    for(var i=0;i<L;i++){
+      var lf=document.createElement('div');lf.className='leaf';
+      lf.innerHTML='<div class="face front"><img alt="Page '+(2*i+1)+' of '+N+'" draggable="false"></div><div class="face back"><img alt="Page '+(2*i+2)+' of '+N+'" draggable="false"></div>';
+      lf._f=pages[2*i];lf._b=pages[2*i+1];if(i===0||i===L-1)lf.classList.add('hard');book.appendChild(lf);leaves.push(lf);
+    }
+    book.appendChild(cR);book.appendChild(cL);
+    function edges(n,dir){var out=[],m=Math.round(n/L*12);for(var k=1;k<=m;k++){out.push((dir*k*.7).toFixed(1)+'px '+(k*.45).toFixed(1)+'px 0 '+(k%2?'#e4dfd4':'#f6f3ec'))}return out.join(',')||'none'}
+    var cnt=document.getElementById(id+'Count'),bar=document.getElementById(id+'Bar'),prev=document.getElementById(id+'Prev'),next=document.getElementById(id+'Next');
+    function load(){for(var i=Math.max(0,cur-2);i<=Math.min(L-1,cur+2);i++){var im=leaves[i].querySelectorAll('img');if(!im[0].src){im[0].src=leaves[i]._f;im[1].src=leaves[i]._b}}}
+    function render(turned){
+      leaves.forEach(function(lf,i){
+        var f=i<cur;lf.classList.toggle('flipped',f);
+        if(lf!==turned)lf.style.zIndex=f?i+1:L-i;
+      });
+      if(turned){turned.classList.add('turning');clearTimeout(turned._t);turned._t=setTimeout(function(){turned.classList.remove('turning');var i=leaves.indexOf(turned);turned.style.zIndex=i<cur?i+1:L-i},reduce?0:1000)}
+      var pw=book.offsetWidth/2;
+      book.style.setProperty('--tx',cur===0?(-pw/2)+'px':cur===L?(pw/2)+'px':'0px');
+      stL.style.display=cur===0?'none':'';stR.style.display=cur===L?'none':'';
+      stL.style.boxShadow=edges(cur,-1);stR.style.boxShadow=edges(L-cur,1);
+      book.classList.toggle('open',cur>0&&cur<L);book.classList.toggle('end',cur===L);
+      cnt.textContent=cur===0?'Cover':cur===L?'Back cover':'Pages '+(2*cur)+'–'+(2*cur+1)+' / '+N;
+      bar.style.width=(cur/L*100)+'%';prev.disabled=cur===0;next.disabled=cur===L;load();
+    }
+    function go(d){var n=cur+d;if(n<0||n>L)return;var t=d>0?leaves[cur]:leaves[n];cur=n;
+      var c=d>0?cR:cL;if(!reduce&&n>0&&n<L){c.classList.remove('go');void c.offsetWidth;c.classList.add('go')}
+      render(t)}
+    prev.addEventListener('click',function(){go(-1)});next.addEventListener('click',function(){go(1)});
+    wrap.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+    var sx=null,moved=false;
+    book.addEventListener('pointerdown',function(e){sx=e.clientX;moved=false});
+    book.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;
+      if(Math.abs(dx)>40){go(dx<0?1:-1);return}
+      var r=book.getBoundingClientRect();go(e.clientX>r.left+r.width/2?1:-1)});
+    window.addEventListener('resize',function(){render()});
+    render();
+  }
+  initMag('mag','mag',50);initMag('mag2','mag2',20);
+
+
+  // themed deck viewers (Nike broadcast, Mizuno wheat-paste, BDG free kick)
+  document.querySelectorAll('[data-tdeck]').forEach(function(root){
+    var th=root.dataset.tdeck,stage=root.querySelector('.td-stage'),slides=[].slice.call(stage.querySelectorAll('.td-slide')),n=slides.length,cur=0;
+    var cnt=root.querySelector('.dk-count'),bar=root.querySelector('.dk-bar i'),prev=root.querySelector('.dk-prev'),next=root.querySelector('.dk-next');
+    var two=function(x){return ('0'+x).slice(-2)};
+    slides.forEach(function(sl,i){sl.style.setProperty('--r',(((i*37)%9)-4)*.55+'deg');sl.style.setProperty('--tw',Math.round(140+((i*53)%120)))});
+    function load(){for(var i=Math.max(0,cur-3);i<=Math.min(n-1,cur+2);i++){var im=slides[i].querySelector('img');if(!im.src)im.src=im.dataset.src}}
+    function paint(){
+      slides.forEach(function(sl,i){sl.classList.toggle('cur',i===cur);
+        var past=th==='miz'&&i<cur&&i>=cur-3;sl.classList.toggle('past',past);if(past)sl.style.zIndex=10+i;else if(th==='miz')sl.style.zIndex=''});
+      cnt.innerHTML=th==='nike'?two(cur+1)+' / '+two(n):th==='miz'?'Nº '+two(cur+1)+' / '+two(n):'<b>'+two(cur+1)+'</b>/ '+two(n);
+      bar.style.width=((cur+1)/n*100)+'%';prev.disabled=cur===0;next.disabled=cur===n-1;load();
+    }
+    function go(d){
+      var ni=cur+d;if(ni<0||ni>=n)return;var old=slides[cur],nw=slides[ni];cur=ni;
+      if(!reduce){
+        [old,nw].forEach(function(el){el.classList.remove('in-f','in-b','out-f','out-b','leaving');void el.offsetWidth});
+        nw.classList.add(d>0?'in-f':'in-b');old.classList.add(d>0?'out-f':'out-b','leaving');
+        root.classList.remove('go-f','go-b');void root.offsetWidth;root.classList.add(d>0?'go-f':'go-b');
+        clearTimeout(old._t);old._t=setTimeout(function(){old.classList.remove('out-f','out-b','leaving')},900);
+        clearTimeout(nw._t);nw._t=setTimeout(function(){nw.classList.remove('in-f','in-b')},900);
+      }
+      paint();
+    }
+    prev.addEventListener('click',function(){go(-1)});next.addEventListener('click',function(){go(1)});
+    stage.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+    var sx=null;
+    stage.addEventListener('pointerdown',function(e){sx=e.clientX});
+    stage.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;
+      if(Math.abs(dx)>40){go(dx<0?1:-1);return}var r=stage.getBoundingClientRect();go(e.clientX>r.left+r.width/2?1:-1)});
+    paint();
+  });
+
+  // load each video fully into memory before it plays, so playback never stalls on the host's streaming
+  var vidCache={};
+  window.__loadVid=function(v){
+    if(v._ready)return v._ready;
+    var url=v.dataset.src;
+    v._ready=(vidCache[url]||(vidCache[url]=fetch(url).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return URL.createObjectURL(b)}).catch(function(){return url})))
+      .then(function(u){v.src=u;v.load();return v});
+    return v._ready;
+  };
+  window.__playVid=function(v){return window.__loadVid(v).then(function(){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})})};
+  if('IntersectionObserver' in window){
+    var pre=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){window.__loadVid(e.target);pre.unobserve(e.target)}})},{rootMargin:'900px 0px'});
+    document.querySelectorAll('video[data-src]').forEach(function(v){pre.observe(v)});
+  }
+
+  // copy
+  var toast=document.getElementById('toast');
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.dataset.copy),txt=el.textContent;
+      function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);toast.textContent='selected, press Ctrl/Cmd + C'}
+      try{navigator.clipboard.writeText(txt).then(function(){toast.textContent='copied ✓'},sel)}catch(err){sel()}
+    });
+  });
+})();
+</script>
+
+</body></html>
