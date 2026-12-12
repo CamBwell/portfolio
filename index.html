@@ -286,6 +286,28 @@ img{max-width:100%}
 .face::after{right:6px;bottom:6px;font-size:8px;padding:3px 5px}
 .mosaic figure::after{right:6px;bottom:6px;font-size:9px}
 .fr-panel.film::before{right:16px;top:16px}
+/* magazines on a desk: real page curl */
+.desk{position:relative;display:flex;justify-content:center;align-items:center;padding:clamp(28px,5vw,64px) clamp(10px,2vw,24px) clamp(36px,6vw,80px);overflow:hidden;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),inset 0 30px 60px -30px rgba(255,255,255,.12),inset 0 -40px 80px -40px rgba(0,0,0,.45),0 18px 40px -24px rgba(0,0,0,.5)}
+.desk::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(90% 70% at 35% 25%,rgba(255,244,220,.16),rgba(0,0,0,0) 55%),radial-gradient(120% 90% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.38) 100%)}
+.vw-mag .desk{background:url(img/desk-walnut.jpg) center/cover,#3a2216;margin-bottom:6px}
+.btr-mag .desk{background:url(img/desk-oak.jpg) center/cover,#bf9a6c;margin-bottom:6px}
+.book-wrap{position:relative;z-index:1;width:min(100%,1000px);outline-offset:6px}
+.vw-mag .book-wrap{width:min(100%,880px,calc((100vh - 300px) * 1.48))}
+.btr-mag .book-wrap{width:min(100%,880px,calc((100vh - 300px) * 1.6))}
+.book-wrap::before{content:"";position:absolute;left:4%;right:4%;bottom:-18px;height:40px;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(22px);pointer-events:none;z-index:0;transition:left .8s,right .8s}
+.book-wrap.closed-front::before{left:52%}.book-wrap.closed-back::before{right:52%}
+.fbook{position:relative;z-index:1;margin:0 auto}
+.fpage{background:#fff;overflow:hidden}
+.fpage img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.fpage::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .48 0 0 0 0 .45 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.fpage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none}
+.fpage.--left::after{background:linear-gradient(270deg,rgba(0,0,0,.38) 0,rgba(0,0,0,.12) 3%,rgba(0,0,0,0) 10%,rgba(255,255,255,.05) 70%,rgba(0,0,0,.08) 100%)}
+.fpage.--right::after{background:linear-gradient(90deg,rgba(0,0,0,.38) 0,rgba(0,0,0,.12) 3%,rgba(0,0,0,0) 10%,rgba(255,255,255,.05) 70%,rgba(0,0,0,.08) 100%)}
+.fpage.--hard::after{background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,0) 6%,rgba(255,255,255,.08) 50%,rgba(0,0,0,.1))}
+.ftag{position:absolute;z-index:4;right:6px;bottom:6px;white-space:nowrap;max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis;font:600 8px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;color:#fff;background:rgba(17,17,17,.55);padding:3px 5px;border-radius:2px;pointer-events:none}
+.edges{position:absolute;top:0;bottom:0;width:50%;pointer-events:none;z-index:0;background:#f3efe6;transition:box-shadow .6s}
+.edges.l{left:0}.edges.r{right:0}
+@media (prefers-reduced-motion:reduce){.book-wrap::before,.edges{transition:none}}
 .mag-hint{margin:10px 0 0;font-size:13px;color:var(--pencil);text-align:center}
 .mag-rotate{display:none}
 .mag-credit{margin:14px 0 0;text-align:center;font-family:var(--hand);font-size:20px;line-height:1.3;transform:rotate(-1.5deg)}
@@ -596,11 +618,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </section>
 <div class="wrap vw-mag"><div class="sheet">
   <div class="dk-head"><b>The editorial · designed by Georgia Boyette</b><span class="dk-count" id="magCount" aria-live="polite">Cover</span></div>
-  <div class="mag" id="mag" tabindex="0" aria-roledescription="magazine" aria-label="A Riot in Plaid editorial by Georgia Boyette, 50 pages. Use the arrow keys to turn pages.">
-    <div class="mag-book" id="magBook"></div>
-  </div>
+  <div class="desk" aria-label="A Riot in Plaid editorial by Georgia Boyette, 50 pages, use the arrow keys or drag a page corner"><div class="book-wrap closed-front" id="magWrap" tabindex="0"><div class="edges l"></div><div class="edges r"></div><div class="fbook" id="magBook"></div></div></div>
   <div class="dk-nav"><button type="button" id="magPrev" aria-label="Previous page">←</button><div class="dk-bar"><i id="magBar"></i></div><button type="button" id="magNext" aria-label="Next page">→</button></div>
-  <p class="mag-hint">Click, tap or swipe to turn the page<span class="mag-rotate"> · turn your phone sideways for the full spread</span></p>
+  <p class="mag-hint">Drag a corner, or click, tap or swipe</p>
   <p class="mag-credit">Editorial designed by <a href="https://www.instagram.com/unrulyyfemme" target="_blank" rel="noopener">Georgia Boyette</a> · vibe coded by Cameron with Claude</p>
 </div></div>
 
@@ -616,11 +636,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
   <div class="btr-mag">
     <div class="dk-head"><b>The editorial · The product issue</b><span class="dk-count" id="mag2Count" aria-live="polite">Cover</span></div>
-    <div class="mag" id="mag2" tabindex="0" aria-roledescription="magazine" aria-label="Bend the Rules editorial, the product issue, 20 pages. Use the arrow keys to turn pages.">
-      <div class="mag-book" id="mag2Book"></div>
-    </div>
+    <div class="desk" aria-label="Bend the Rules editorial, the product issue, 20 pages, use the arrow keys or drag a page corner"><div class="book-wrap closed-front" id="mag2Wrap" tabindex="0"><div class="edges l"></div><div class="edges r"></div><div class="fbook" id="mag2Book"></div></div></div>
     <div class="dk-nav"><button type="button" id="mag2Prev" aria-label="Previous page">←</button><div class="dk-bar"><i id="mag2Bar"></i></div><button type="button" id="mag2Next" aria-label="Next page">→</button></div>
-    <p class="mag-hint">Click, tap or swipe to turn the page<span class="mag-rotate"> · turn your phone sideways for the full spread</span></p>
+    <p class="mag-hint">Drag a corner, or click, tap or swipe</p>
   </div>
   <div class="td bdg" data-tdeck="bdg" aria-roledescription="carousel" aria-label="Bend the Rules, final product development deck, 28 slides">
     <div class="dk-head"><b>Bend the Rules · the full deck</b><span class="dk-count" aria-live="polite"></span></div>
@@ -653,6 +671,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <footer><div class="wrap"><span>© 2026 Cameron Barnwell</span><span>Savannah, GA</span></div></footer>
 
+<script src="js/page-flip.js"></script>
 <script>
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -765,51 +784,44 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     upd();
   });
 
-  // Westwood editorial: page-turning magazine
-  function initMag(id,dir,N){
-    var book=document.getElementById(id+'Book'),wrap=document.getElementById(id);if(!book)return;
-    var L=N/2,cur=0,pages=[];for(var k=1;k<=N;k++)pages.push('img/'+dir+'/pg-'+('0'+k).slice(-2)+'.jpg');
-    var sh=document.createElement('div');sh.className='mag-shadow';book.appendChild(sh);
-    var stL=document.createElement('div'),stR=document.createElement('div');stL.className='stack l';stR.className='stack r';book.appendChild(stL);book.appendChild(stR);
-    var cR=document.createElement('div'),cL=document.createElement('div');cR.className='cast r';cL.className='cast l';
-    var leaves=[];
-    for(var i=0;i<L;i++){
-      var lf=document.createElement('div');lf.className='leaf';
-      lf.innerHTML='<div class="face front"><img alt="Page '+(2*i+1)+' of '+N+'" draggable="false"></div><div class="face back"><img alt="Page '+(2*i+2)+' of '+N+'" draggable="false"></div>';
-      lf._f=pages[2*i];lf._b=pages[2*i+1];if(i===0||i===L-1)lf.classList.add('hard');book.appendChild(lf);leaves.push(lf);
+  // magazines: real page curl (StPageFlip), every page decoded up front so nothing pops in mid-flip
+  function makeMag(id,dir,n,w,h,tag){
+    var book=document.getElementById(id+'Book'),wrap=document.getElementById(id+'Wrap');
+    if(!book||!window.St)return;
+    var els=[];
+    for(var i=1;i<=n;i++){
+      var pg=document.createElement('div');pg.className='fpage';
+      if(i===1||i===n)pg.setAttribute('data-density','hard');
+      var im=document.createElement('img');im.alt='Page '+i+' of '+n;im.loading='eager';im.decoding='sync';
+      im.src='img/'+dir+'/pg-'+String(i).padStart(2,'0')+'.jpg';
+      var t=document.createElement('span');t.className='ftag';t.textContent=tag;
+      pg.appendChild(im);pg.appendChild(t);book.appendChild(pg);els.push(pg);
+      var pre=new Image();pre.src=im.src;if(pre.decode)pre.decode().catch(function(){});
     }
-    book.appendChild(cR);book.appendChild(cL);
-    function edges(n,dir){var out=[],m=Math.round(n/L*12);for(var k=1;k<=m;k++){out.push((dir*k*.7).toFixed(1)+'px '+(k*.45).toFixed(1)+'px 0 '+(k%2?'#e4dfd4':'#f6f3ec'))}return out.join(',')||'none'}
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var pf=new St.PageFlip(book,{width:w,height:h,size:'stretch',minWidth:150,maxWidth:520,minHeight:Math.round(150*h/w),maxHeight:Math.round(520*h/w),
+      showCover:true,maxShadowOpacity:.6,flippingTime:reduce?1:700,mobileScrollSupport:false,usePortrait:true,startPage:0});
+    pf.loadFromHTML(els);
     var cnt=document.getElementById(id+'Count'),bar=document.getElementById(id+'Bar'),prev=document.getElementById(id+'Prev'),next=document.getElementById(id+'Next');
-    function load(){for(var i=Math.max(0,cur-2);i<=Math.min(L-1,cur+2);i++){var im=leaves[i].querySelectorAll('img');if(!im[0].src){im[0].src=leaves[i]._f;im[1].src=leaves[i]._b}}}
-    function render(turned){
-      leaves.forEach(function(lf,i){
-        var f=i<cur;lf.classList.toggle('flipped',f);
-        if(lf!==turned)lf.style.zIndex=f?i+1:L-i;
-      });
-      if(turned){turned.classList.add('turning');clearTimeout(turned._t);turned._t=setTimeout(function(){turned.classList.remove('turning');var i=leaves.indexOf(turned);turned.style.zIndex=i<cur?i+1:L-i},reduce?0:1000)}
-      var pw=book.offsetWidth/2;
-      book.style.setProperty('--tx',cur===0?(-pw/2)+'px':cur===L?(pw/2)+'px':'0px');
-      stL.style.display=cur===0?'none':'';stR.style.display=cur===L?'none':'';
-      stL.style.boxShadow=edges(cur,-1);stR.style.boxShadow=edges(L-cur,1);
-      book.classList.toggle('open',cur>0&&cur<L);book.classList.toggle('end',cur===L);
-      cnt.textContent=cur===0?'Cover':cur===L?'Back cover':'Pages '+(2*cur)+'–'+(2*cur+1)+' / '+N;
-      bar.style.width=(cur/L*100)+'%';prev.disabled=cur===0;next.disabled=cur===L;load();
+    var L=wrap.querySelector('.edges.l'),R=wrap.querySelector('.edges.r');
+    function edge(k,d){var s=[];for(var j=1;j<=k;j++)s.push((d*j*.8)+'px '+(j*.5)+'px 0 '+(j%2?'#e9e4d9':'#f7f4ee'));return s.join(',')||'none'}
+    function upd(){
+      var c=pf.getCurrentPageIndex(),N=pf.getPageCount(),portrait=pf.getOrientation()==='portrait',last=N-1;
+      cnt.textContent=c===0?'Cover':c>=last?'Back cover':portrait?('Page '+(c+1)+' of '+N):('Pages '+(c+1)+'–'+Math.min(c+2,N)+' of '+N);
+      bar.style.width=(c/last*100)+'%';prev.disabled=c===0;next.disabled=c>=last;
+      wrap.classList.toggle('closed-front',c===0&&!portrait);wrap.classList.toggle('closed-back',c>=last&&!portrait);
+      var max=Math.ceil(N/2),k=12;
+      L.style.boxShadow=(c===0||portrait)?'none':edge(Math.max(1,Math.round(Math.ceil(c/2)/max*k)),-1);
+      R.style.boxShadow=(c>=last||portrait)?'none':edge(Math.max(1,Math.round(Math.ceil((N-c)/2)/max*k)),1);
+      L.style.visibility=(c===0||portrait)?'hidden':'visible';R.style.visibility=(c>=last||portrait)?'hidden':'visible';
     }
-    function go(d){var n=cur+d;if(n<0||n>L)return;var t=d>0?leaves[cur]:leaves[n];cur=n;
-      var c=d>0?cR:cL;if(!reduce&&n>0&&n<L){c.classList.remove('go');void c.offsetWidth;c.classList.add('go')}
-      render(t)}
-    prev.addEventListener('click',function(){go(-1)});next.addEventListener('click',function(){go(1)});
-    wrap.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
-    var sx=null,moved=false;
-    book.addEventListener('pointerdown',function(e){sx=e.clientX;moved=false});
-    book.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;
-      if(Math.abs(dx)>40){go(dx<0?1:-1);return}
-      var r=book.getBoundingClientRect();go(e.clientX>r.left+r.width/2?1:-1)});
-    window.addEventListener('resize',function(){render()});
-    render();
+    pf.on('flip',upd);pf.on('changeOrientation',upd);pf.on('init',upd);
+    prev.onclick=function(){pf.flipPrev('bottom')};next.onclick=function(){pf.flipNext('bottom')};
+    wrap.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();pf.flipNext('bottom')}else if(e.key==='ArrowLeft'){e.preventDefault();pf.flipPrev('bottom')}});
+    setTimeout(upd,50);
   }
-  initMag('mag','mag',50);initMag('mag2','mag2',20);
+  makeMag('mag','mag',50,720,971,'Editorial: Georgia Boyette · Cameron Barnwell');
+  makeMag('mag2','mag2',20,1000,1250,'© Cameron Barnwell');
 
 
   // themed deck viewers (Nike broadcast, Mizuno wheat-paste, BDG free kick)
