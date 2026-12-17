@@ -490,6 +490,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .hero-pin{position:relative;top:auto;height:auto;padding-block:40px}
   .cue{display:none}
 }
+
+/* FILE 05 · Boot Room pinboard */
+.bboard{position:relative;margin-top:4px;padding:clamp(22px,3vw,44px) clamp(16px,3vw,44px) clamp(28px,3vw,48px);background-color:#ebe7de;background-image:radial-gradient(rgba(0,0,0,.08) 1px,transparent 1.3px);background-size:14px 14px;border:1px solid var(--rule)}
+.cluster{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px 26px;align-items:start}
+.cluster+.cluster{margin-top:72px;padding-top:40px;border-top:1px dashed var(--rule)}
+.cl-title{grid-column:1/-1;margin:0;font-family:var(--hand);font-weight:400;font-size:clamp(24px,2.6vw,34px);line-height:1.15;transform:rotate(-1deg)}
+.cl-title small{display:block;margin-top:6px;font-family:var(--type);font-size:15px;line-height:1.45;color:var(--pencil);transform:rotate(1deg);max-width:56ch}
+.pin{position:relative;margin:0;background:#fff;padding:10px 10px 12px;box-shadow:0 2px 3px rgba(0,0,0,.12),0 16px 26px -16px rgba(0,0,0,.45);transform:rotate(var(--r,0deg));transition:transform .25s ease}
+.pin:hover,.pin:focus-within{transform:rotate(0deg) scale(1.02);z-index:3}
+.pin::before{content:"";position:absolute;top:-8px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff7b69,#c4291c 60%,#7a130b);box-shadow:0 3px 4px rgba(0,0,0,.35);z-index:2}
+.pin.tape::before{top:-13px;width:96px;height:26px;margin-left:-48px;border-radius:2px;background:rgba(232,222,186,.82);box-shadow:0 1px 2px rgba(0,0,0,.08);transform:rotate(-3deg)}
+.pin button{all:unset;display:block;width:100%;cursor:zoom-in}
+.pin button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.pin img{display:block;width:100%;height:auto;aspect-ratio:var(--ar,1/1);object-fit:contain;background:#fff}
+.pin.dark img{background:#000}
+.pin.photo img{object-fit:cover}
+.pin .tag{display:block;margin-top:8px;font-family:var(--hand);font-size:clamp(17px,1.6vw,22px);line-height:1.15}
+.pin .tag em{display:block;font-style:normal;font-family:var(--type);font-size:12px;color:var(--pencil);margin-top:2px}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}
+.pin.low{margin-top:48px}
+.bboard-foot{margin:44px 0 0;font-size:13px;color:var(--pencil)}
+.lb{border:0;padding:0;background:transparent;max-width:min(94vw,1200px);max-height:92vh}
+.lb::backdrop{background:rgba(15,15,15,.86)}
+.lb img{display:block;max-width:min(94vw,1200px);max-height:80vh;width:auto;height:auto;margin:0 auto;background:#fff}
+.lb p{margin:12px 0 0;color:#fff;text-align:center;font-family:var(--hand);font-size:22px}
+.lb-x{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.4);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+@media (max-width:860px){.cluster{gap:34px 16px}.c3,.c4,.c5{grid-column:span 6}.c6,.c7,.c8{grid-column:span 12}.pin.low{margin-top:0}}
 </style>
 
 <header class="bar">
@@ -558,6 +585,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <li><a href="#mizuno"><span>02</span>Mizuno Concrete<span>Mizuno</span><span>Summer 2026</span></a></li>
     <li><a href="#westwood"><span>03</span>A Riot in Plaid<span>Vivienne Westwood</span><span>Spring 2026</span></a></li>
     <li><a href="#bdg"><span>04</span>Bend the Rules<span>BDG × Urban Outfitters</span><span>SS27</span></a></li>
+    <li><a href="#boots"><span>05</span>Boot Room<span>Personal + concept</span><span>Ongoing</span></a></li>
   </ol>
 </section>
 
@@ -669,6 +697,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
   <dl class="specs"><div><dt>Course</dt><dd>FASM 310 · Prof. Marissa Maximo</dd></div><div><dt>Series</dt><dd>Final of a four-part series · A on all four parts</dd></div><div><dt>Edition</dt><dd>Product development, revised from professor feedback</dd></div><div><dt>Target</dt><dd>College students into soccer, on and off the pitch</dd></div><div><dt>Output</dt><dd>Research, concept, print, CADs, tech pack, costing, launch</dd></div></dl>
 </div></article>
+
+<!-- FILE 05 -->
+<article class="file boot" id="boots"><div class="sheet">
+  <div class="file-head"><span class="label">File 05</span><span><b>Client</b>Personal + concept</span><span><b>When</b>Ongoing</span><span><b>Role</b>Sketch, colorway, concept</span></div>
+  <div class="file-top"><h2 class="H">Boot Room</h2><p>Cleats as a canvas. Every pair says where it's from: a city, a club or a country.</p></div>
+  <div class="bboard">
+    <div class="cluster">
+      <h3 class="cl-title">Origins · my brand concept<small>A brand built on players using their cleats as a canvas for self-expression. Logo studies, then the first pair.</small></h3>
+<figure class="pin tape c7" style="--r:-1.5deg;--ar:1020/913"><button type="button" data-cap="Origins · logo studies + first pair"><img src="img/boots/origins-sheet.jpg" alt="Origins logo studies in five colors above a hand-colored cleat in purple, pink, red and blue" loading="lazy"></button><figcaption class="tag">Origins · OR mark + first pair<em>logo studies, 5 colorways</em></figcaption></figure><figure class="pin c5 low" style="--r:2.5deg;--ar:898/1100"><button type="button" data-cap="Joker"><img src="img/boots/joker.jpg" alt="Hand-drawn cleat in white, red, purple and green with HA HA lettering and a Joker smile" loading="lazy"></button><figcaption class="tag">Joker<em>one of my favorite films</em></figcaption></figure>
+    </div>
+    <div class="cluster">
+      <h3 class="cl-title">Hometown sketches<small>Drawn in Procreate over one boot template, with the crest or flag pinned up as reference.</small></h3>
+<figure class="pin c4" style="--r:-2deg;--ar:1024/901"><button type="button" data-cap="Atlanta United"><img src="img/boots/atl-sketch.jpg" alt="Black cleat with red and gold accents beside the Atlanta United crest" loading="lazy"></button><figcaption class="tag">Atlanta United<em>black · red · gold</em></figcaption></figure><figure class="pin c4 low" style="--r:1.5deg;--ar:1017/1041"><button type="button" data-cap="LA Galaxy, version 1"><img src="img/boots/galaxy-v1.jpg" alt="Blue cleat with gold stripes beside the LA Galaxy crest" loading="lazy"></button><figcaption class="tag">LA Galaxy · v1</figcaption></figure><figure class="pin c4" style="--r:-1deg;--ar:1017/1041"><button type="button" data-cap="LA Galaxy, version 2"><img src="img/boots/galaxy-v2.jpg" alt="The same blue and gold cleat, now with three white stars on the heel" loading="lazy"></button><figcaption class="tag">LA Galaxy · v2<em>+ three stars on the heel</em></figcaption></figure><figure class="pin c4 low" style="--r:2deg;--ar:1021/943"><button type="button" data-cap="Inter Miami"><img src="img/boots/miami.jpg" alt="Pink, white and black cleat with green laces beside the Inter Miami crest" loading="lazy"></button><figcaption class="tag">Inter Miami<em>pink · black · neon laces</em></figcaption></figure><figure class="pin c4" style="--r:-2.5deg;--ar:1018/1058"><button type="button" data-cap="Mexico, version 1"><img src="img/boots/mexico-v1.jpg" alt="White cleat with green toe and red laces beside the Mexican flag" loading="lazy"></button><figcaption class="tag">Mexico · v1</figcaption></figure><figure class="pin c4 low" style="--r:1deg;--ar:1018/1058"><button type="button" data-cap="Mexico, version 2"><img src="img/boots/mexico-v2.jpg" alt="Green cleat with red soleplate and white, red and green stripes beside the Mexican flag" loading="lazy"></button><figcaption class="tag">Mexico · v2<em>all-in on the flag</em></figcaption></figure><figure class="pin dark c6" style="--r:-1deg;--ar:1012/744"><button type="button" data-cap="Sweden · nights out"><img src="img/boots/gold.jpg" alt="Sweden concept: gold cleat with a blue swoosh on black, an all-black night-out take on the national colors" loading="lazy"></button><figcaption class="tag">Sweden · after dark<em>concept: nights out in Sweden</em></figcaption></figure>
+    </div>
+    <div class="cluster">
+      <h3 class="cl-title">Rendered with AI, directed by me<small>Taking the same idea further: each boot carries its city's landmarks, nicknames and colors.</small></h3>
+<figure class="pin photo c6" style="--r:-1.5deg;--ar:512/279"><button type="button" data-cap="Atlanta · AI render"><img src="img/boots/atl-render.jpg" alt="Red and gold Atlanta cleat reading ATL, Peach and Peachtree St on a stadium pitch" loading="lazy"></button><figcaption class="tag">Atlanta · ATL, Peachtree St<em>AI render</em></figcaption></figure><figure class="pin photo c6 low" style="--r:1.5deg;--ar:1400/764"><button type="button" data-cap="LA derby · AI render"><img src="img/boots/la-render.jpg" alt="LA Galaxy and LAFC cleats side by side at an LA stadium" loading="lazy"></button><figcaption class="tag">LA derby · Galaxy vs LAFC<em>AI render</em></figcaption></figure><figure class="pin photo c4" style="--r:2deg;--ar:1376/768"><button type="button" data-cap="Nashville · AI render"><img src="img/boots/nashville-render.jpg" alt="Light blue and yellow Nashville SC cleat with Music City graphics" loading="lazy"></button><figcaption class="tag">Nashville · The Sound of Speed<em>AI render</em></figcaption></figure><figure class="pin photo c4 low" style="--r:-2deg;--ar:1400/764"><button type="button" data-cap="Portland · AI render"><img src="img/boots/portland-render.jpg" alt="Green Portland cleat with bridges, roses and Keep Portland Weird" loading="lazy"></button><figcaption class="tag">Portland · City of Roses<em>AI render</em></figcaption></figure><figure class="pin photo c4" style="--r:1deg;--ar:1400/764"><button type="button" data-cap="Las Vegas · AI render"><img src="img/boots/vegas-render.jpg" alt="Black and gold Las Vegas cleat with neon signs, cards and dice" loading="lazy"></button><figcaption class="tag">Las Vegas · the Strip<em>AI render</em></figcaption></figure><figure class="pin photo c6" style="--r:-1deg;--ar:1400/764"><button type="button" data-cap="Valencia · AI render"><img src="img/boots/valencia-render.jpg" alt="Orange Valencia cleat with Fallas figures and mosaic tiles" loading="lazy"></button><figcaption class="tag">Valencia · Las Fallas<em>AI render</em></figcaption></figure>
+    </div>
+    <p class="bboard-foot">Fan concepts. Not affiliated with any club, league or brand. Sketches drawn in Procreate; renders made with AI from my direction.</p>
+  </div>
+</div></article>
+<dialog class="lb" id="bootLb" aria-label="Cleat design, full size"><button type="button" class="lb-x" aria-label="Close">×</button><img alt=""><p></p></dialog>
 
 
 </div>
@@ -922,4 +972,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 })();
 </script>
 
+<script>
+(function(){var d=document.getElementById('bootLb');if(!d||!d.showModal)return;var im=d.querySelector('img'),cp=d.querySelector('p');
+document.querySelectorAll('#boots .pin button').forEach(function(b){b.addEventListener('click',function(){var i=b.querySelector('img');im.src=i.src;im.alt=i.alt;cp.textContent=b.getAttribute('data-cap')||'';d.showModal();});});
+d.querySelector('.lb-x').addEventListener('click',function(){d.close();});
+d.addEventListener('click',function(e){if(e.target===d)d.close();});})();
+</script>
 </body></html>
