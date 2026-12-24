@@ -1,9 +1,10 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
 <title>Cameron Barnwell</title>
-<meta name="description" content="Cameron Barnwell: SCAD Fashion Marketing student and soccer player. Content, creative production and brand campaigns for sport. Nike, Mizuno, Vivienne Westwood, BDG.">
+<meta name="description" content="Cameron Barnwell: SCAD Fashion Marketing student and soccer player. Product and brand marketing for football and fashion, from the product line to the launch. Nike, Mizuno, Vivienne Westwood, BDG.">
 <meta property="og:title" content="Cameron Barnwell, Portfolio">
-<meta property="og:description" content="Content, creative production and brand campaigns for sport.">
+<meta property="og:description" content="Product and brand marketing for football and fashion, from the product line to the launch.">
+<meta name="claude:search" content="A portfolio for a fashion marketing student and former soccer player, styled like a black-and-white dossier of case files. Visitors scroll through football and fashion projects with flip-through decks, page-turning digital magazines, a cleat-design pinboard and a rolling timeline of a playing career. Also known as a creative resume or product and brand marketing portfolio.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://cameronbarnwellportfolio.com/img/portrait.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -462,6 +463,13 @@ img{max-width:100%}
  .js-reel .reel-rail{display:none}
 }
 @media (prefers-reduced-motion:reduce){.reel-film::after{animation:none}.rf-prints>.fade{transition:none}}
+/* case strip: goal, insight, built, outcome */
+.case{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0 0 40px;border-top:1px solid var(--ink);padding-top:14px}
+.case div{min-width:0}
+.case b{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--pencil);margin-bottom:4px}
+.case p{margin:0;font-size:15px;line-height:1.5}
+@media (max-width:760px){.case{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.case{grid-template-columns:minmax(0,1fr)}}
 /* how I work */
 .howi{padding-block:20px 120px}
 .howi-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;border-top:1px solid var(--ink);padding-top:18px}
@@ -611,10 +619,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div><span>Studying</span>Fashion Marketing, SCAD</div>
       <div><span>Graduating</span>May 2028</div>
       <div><span>Based in</span>Savannah, GA</div>
-      <div><span>Focus</span>Content, creative production, athlete and brand marketing</div>
+      <div><span>Focus</span>Product and brand marketing, from the product line to the launch</div>
       <div><span>Open to</span>Summer 2027 internships</div>
     </div>
-    <p>From rec league to Spain to college soccer. Fashion marketing at SCAD. Content and campaigns for the game, concepted and produced with a player's eye.</p>
+    <p>From rec league to Spain to college soccer. Fashion marketing at SCAD. I build football and fashion product from the line to the launch: the product, the story and the campaign, with a player's eye.</p>
   </div>
 </section>
 
@@ -649,6 +657,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <article class="file" id="nike"><div class="sheet">
   <div class="file-head"><span class="label">File 01</span><span><b>Client</b>Nike Football</span><span><b>When</b>Spring 2026</span><span><b>Role</b>Concept, creative direction, styling, BTS content</span></div>
   <div class="file-top"><h2 class="H">T90 &amp; LV8</h2><p>"Poetry in Motion." A full mock campaign, from storyboard to final ad.</p></div>
+  <div class="case"><div><b>Goal</b><p>Launch two boots, the T90 and the LV8, as one campaign.</p></div><div><b>Insight</b><p>Two boots, two ways to play: precision and speed. "Poetry in Motion" ties them together.</p></div><div><b>What I built</b><p>The storyboard, styling, a shoot at Daffin Park, behind-the-scenes content, a poster and the final ad.</p></div><div><b>Outcome</b><p>A 22-slide campaign deck, plus poster, web and ad assets.</p></div></div>
   <div class="grid">
     <figure class="ph half reveal"><img src="img/nike-kick.jpg" alt="Player striking a yellow Nike ball, shot from below"><svg class="ink" viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse class="d1" pathLength="1" cx="40" cy="47" rx="19" ry="12"/></svg><span class="note write d2" style="left:0;top:-32px">shot from the ground up</span></figure>
     <figure class="ph half reveal"><img src="img/nike-poster.jpg" alt="Poster: Nike Football T90 and LV8"><span class="note write d2" style="right:0;top:-32px">T90 = precision · LV8 = speed</span></figure>
@@ -672,6 +681,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <article class="file" id="mizuno"><div class="sheet">
   <div class="file-head"><span class="label">File 02</span><span><b>Client</b>Mizuno</span><span><b>When</b>Summer 2026</span><span><b>Role</b>Brand, trend and market strategy</span></div>
   <div class="file-top"><h2 class="H">Mizuno Concrete</h2><p>Mizuno's K-Leather heritage, taken off the grass and onto concrete.</p></div>
+  <div class="case"><div><b>Goal</b><p>Take Mizuno's boot heritage off the pitch and into street football.</p></div><div><b>Insight</b><p>Premium street footwear at $160–220 is an empty space on the price map.</p></div><div><b>What I built</b><p>Trend research, an 8-style capsule at about 71% markup, a competitive price map and a DTC-first launch plan with a 500-unit founder's drop.</p></div><div><b>Outcome</b><p>A two-part case study with a $3.2M year-one US revenue target.</p></div></div>
   <div class="grid">
     <figure class="ph wide reveal"><img src="img/miz/cleat-b.jpg" alt="Mizuno Morelia cleat in white and blue on a glass plinth with smoke" style="aspect-ratio:21/9"><span class="note write d1" style="left:0;top:-32px">K-Leather + volleyball-grade rubber</span></figure>
     <figure class="ph half land reveal"><img src="img/miz/pricemap.jpg" alt="Competitive price map showing Mizuno Concrete in the empty premium street quadrant"><svg class="ink" viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse class="d1" pathLength="1" cx="72" cy="36" rx="17" ry="17"/></svg><span class="note write d2" style="left:0;top:-32px">the white space · $160–220</span><figcaption>Competitive price map</figcaption></figure>
@@ -724,13 +734,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="desk" aria-label="A Riot in Plaid editorial by Georgia Boyette, 50 pages, use the arrow keys or drag a page corner"><div class="book-wrap closed-front" id="magWrap" tabindex="0"><div class="edges l"></div><div class="edges r"></div><div class="fbook" id="magBook"></div></div></div>
   <div class="dk-nav"><button type="button" id="magPrev" aria-label="Previous page">←</button><div class="dk-bar"><i id="magBar"></i></div><button type="button" id="magNext" aria-label="Next page">→</button></div>
   <p class="mag-hint">Drag a corner, or click, tap or swipe</p>
-  <p class="mag-credit">Editorial designed by <a href="https://www.instagram.com/unrulyyfemme" target="_blank" rel="noopener">Georgia Boyette</a> · vibe coded by Cameron with Claude</p>
+  <p class="mag-credit">Editorial designed by <a href="https://www.instagram.com/unrulyyfemme" target="_blank" rel="noopener">Georgia Boyette</a> · vibe coded by Cameron with AI</p>
 </div></div>
 
 <!-- FILE 04 -->
 <article class="file" id="bdg"><div class="sheet">
   <div class="file-head"><span class="label">File 04</span><span><b>Client</b>BDG × Urban Outfitters</span><span><b>When</b>SS27 · Women's</span><span><b>Role</b>Concept, trend and product development</span></div>
   <div class="file-top"><h2 class="H">Bend the Rules</h2><p>Bend It Like Beckham meets the 2027 Women's World Cup: a costed, tech-packed women's denim line for BDG.</p></div>
+  <div class="case"><div><b>Goal</b><p>A women's denim line for BDG, timed to the 2027 Women's World Cup.</p></div><div><b>Insight</b><p>College students into soccer want pieces that work on and off the pitch.</p></div><div><b>What I built</b><p>Research, the concept, the Bend Line print, CADs, a tech pack, costing (the Midfielder Barrel Jean: $26.39 landed, $88 retail) and the Kickoff go-to-market plan.</p></div><div><b>Outcome</b><p>An A on all four parts of the series, then a product development edition revised from professor feedback.</p></div></div>
   <div class="grid">
     <figure class="ph wide reveal"><img src="img/series/fin-concept.jpg" alt="Seasonal concept collage: Bend It Like Beckham, Copacabana and the 2027 Women's World Cup"><span class="note write d1" style="left:0;top:-32px">final of a four-part series · A on all four</span></figure>
     <figure class="ph half land reveal"><img src="img/series/fin-line.jpg" alt="The Match-Day Line: line sheet of five tops and four denim bottoms with retail prices"><span class="note write d2" style="left:0;top:-32px">9 pieces · $29–$88</span><figcaption>Line sheet</figcaption></figure>
@@ -772,6 +783,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <p class="bboard-foot">Fan concepts. Not affiliated with any club, league or brand. Sketches drawn in Procreate; renders made with AI from my direction.</p>
   </div>
 </div></article>
+<!-- FILE 06 (hidden until the owners approve): mahjong startup client project.
+<article class="file" id="client"><div class="sheet">
+  <div class="file-head"><span class="label">File 06</span><span><b>Client</b>[Startup name]</span><span><b>When</b>2026–27</span><span><b>Role</b>Tile production design, Shopify store, social media</span></div>
+  <div class="file-top"><h2 class="H">[Project title]</h2><p>[One line on the brand and what I built.]</p></div>
+  <div class="case"><div><b>Goal</b><p>[ ]</p></div><div><b>Insight</b><p>[ ]</p></div><div><b>What I built</b><p>Tile production design, the Shopify store and the social channels, built with AI.</p></div><div><b>Outcome</b><p>[Launch numbers: visits, followers, orders]</p></div></div>
+</div></article>
+-->
 <dialog class="lb" id="bootLb" aria-label="Cleat design, full size"><button type="button" class="lb-x" aria-label="Close">×</button><img alt=""><p></p></dialog>
 
 
@@ -782,7 +800,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="howi wrap" id="process" aria-label="How I work">
   <div class="howi-head">
     <h2 class="H">How I work</h2>
-    <p>I use AI the way a creative director uses a team: I set the vision, give the notes, and make the final calls. This site was built that way, with Claude.</p>
+    <p>I use AI the way a creative director uses a team: I set the vision, give the notes, and make the final calls. This site, the magazines and the Boot Room renders were all built that way, with AI.</p>
   </div>
   <ol class="howi-steps">
     <li><span class="n">01</span><b>Reference</b><p>Start from real things: a photobook open on a table, a matchday poster, a stack of case files.</p></li>
