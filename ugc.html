@@ -48,6 +48,7 @@ a{color:inherit}
 .clip{margin:0;min-width:0}
 .clip .frame{position:relative;aspect-ratio:9/16;max-width:100%;background:var(--ink);border:1px solid var(--ink);overflow:hidden}
 .clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.clip video.tight{transform:scale(1.1);transform-origin:50% 100%}
 .snd{position:absolute;right:10px;bottom:10px;border:1px solid var(--ink);background:var(--sheet);color:var(--ink);font:600 13px/1 var(--type);padding:8px 12px;cursor:pointer}
 .clip figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:15px}
 .clip figcaption span{color:var(--pencil)}
@@ -58,14 +59,12 @@ a{color:inherit}
 .sec-head h2{margin:0;font-size:clamp(26px,3vw,38px);font-weight:700;letter-spacing:-.01em}
 .sec-head p{margin:0;color:var(--pencil);font-size:15px}
 
-.stills{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-items:start}
+.stills{display:grid;grid-template-columns:minmax(0,1.33fr) minmax(0,1fr);gap:20px;align-items:start}
+.stills .side{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,.667fr);gap:20px;min-width:0}
+.stills .e{grid-column:1 / -1}
 .stills figure{margin:0;min-width:0}
 .stills img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--ink);background:var(--sheet)}
-.stills .a{grid-column:span 5}
-.stills .b{grid-column:span 4;margin-top:64px}
-.stills .c{grid-column:span 3;margin-top:24px}
-.stills .e{grid-column:6 / span 7;margin-top:28px}
-.stills figcaption{margin-top:6px;font-size:14px;color:var(--pencil)}
+.still-note{margin:12px 0 0;font-size:14px;color:var(--pencil)}
 
 .why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
 .why div{min-width:0}
@@ -93,9 +92,7 @@ footer{padding-block:0 40px;font-size:14px;color:var(--pencil)}
   .top p{justify-self:start}
   .clips{grid-template-columns:repeat(3,minmax(72%,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
   .clip{scroll-snap-align:start}
-  .stills{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stills .a,.stills .b,.stills .c,.stills .d,.stills .e{grid-column:auto;margin-top:0}
-  .stills .a,.stills .e{grid-column:1 / -1}
+  .stills{grid-template-columns:minmax(0,1fr)}
   .why,.offer{grid-template-columns:minmax(0,1fr)}
   .offer li:nth-child(even){padding-left:0;border-left:0}
 }
@@ -120,18 +117,11 @@ footer{padding-block:0 40px;font-size:14px;color:var(--pencil)}
       <span class="label">Football UGC</span>
       <h1>The product is the star.</h1>
     </div>
-    <p>Boots, balls and gear in real play, shot by someone who has played the game for 18 years. You send the product, I film it, you post it.</p>
+    <p>Boots, balls and gear in real play, shot by someone who has played the game for 18 years. You ship the product, I shoot the campaign, you post it.</p>
   </section>
 
   <section class="wrap" id="clips" aria-label="Sample clips">
     <div class="clips">
-      <figure class="clip">
-        <div class="frame">
-          <video src="img/ugc/ugc-01_Footwork.mp4" poster="img/ugc/ugc-01_Footwork.jpg" muted loop playsinline preload="metadata" data-auto aria-label="Footwork: quick touches between cones in grip socks and turf shoes"></video>
-          <button class="snd" type="button" aria-pressed="false">Sound on</button>
-        </div>
-        <figcaption><b>Footwork</b><span>Turf shoes and grip socks, 16s</span></figcaption>
-      </figure>
       <figure class="clip">
         <div class="frame">
           <video src="img/ugc/ugc-02_Strike.mp4" poster="img/ugc/ugc-02_Strike.jpg" muted loop playsinline preload="metadata" data-auto aria-label="Strike: a ball rolls to the lens, a boot strikes it, then slow-motion juggling"></video>
@@ -146,6 +136,13 @@ footer{padding-block:0 40px;font-size:14px;color:var(--pencil)}
         </div>
         <figcaption><b>Touch</b><span>Lace-up to first touch, 14s</span></figcaption>
       </figure>
+      <figure class="clip">
+        <div class="frame">
+          <video class="tight" src="img/ugc/ugc-01_Footwork.mp4" poster="img/ugc/ugc-01_Footwork.jpg" muted loop playsinline preload="metadata" data-auto aria-label="Footwork: quick touches between cones in grip socks and turf shoes"></video>
+          <button class="snd" type="button" aria-pressed="false">Sound on</button>
+        </div>
+        <figcaption><b>Footwork</b><span>Turf shoes and grip socks, 16s</span></figcaption>
+      </figure>
     </div>
     <p class="note">Shot on iPhone in 4K. Every clip is delivered vertical (9:16) and wide (16:9), with natural sound and no text, ready for your own captions and music.</p>
   </section>
@@ -154,35 +151,39 @@ footer{padding-block:0 40px;font-size:14px;color:var(--pencil)}
     <div class="sec-head"><h2>Stills</h2><p>Low angles, real movement, product in frame.</p></div>
     <div class="stills">
       <figure class="a"><img src="img/ugc/jump-graded.jpg" alt="Mid-air volley from below: silver indoor shoe, white grip sock and yellow ball against a white sky" loading="lazy" width="1120" height="1400"></figure>
+      <div class="side">
+      <figure class="e"><img src="img/ugc/volley.jpg" alt="Wide-angle side volley under oak trees, ball meeting the instep" loading="lazy" width="1400" height="1400"></figure>
       <figure class="b"><img src="img/ugc/bleachers.jpg" alt="Silver shoe resting on a worn yellow ball on the bleachers, white grip sock in focus" loading="lazy" width="541" height="677"></figure>
       <figure class="c"><img src="img/ugc/jump-natural.jpg" alt="The same volley in natural color, trees below" loading="lazy" width="934" height="1400"></figure>
-      <figure class="e"><img src="img/ugc/volley.jpg" alt="Wide-angle side volley under oak trees, ball meeting the instep" loading="lazy" width="1400" height="1400"><figcaption>Stills from a SCAD spec shoot in Savannah. Not affiliated with any brand shown.</figcaption></figure>
+      </div>
     </div>
+    <p class="still-note">Stills from a SCAD spec shoot in Savannah. Not affiliated with any brand shown.</p>
   </section>
 
   <section class="wrap sec" aria-label="Why me">
     <div class="sec-head"><h2>Why me</h2></div>
     <div class="why">
       <div><h3>The player</h3><p>Rec league to academy to a season with Canet CF in Spain, then a region title and nationals with CCBC Essex. I know how a boot should look on a first touch because I've played in them.</p></div>
-      <div><h3>The marketer</h3><p>Fashion marketing at SCAD. I shoot with the ad in mind: a hook in the first two seconds, the product in frame, and formats your team can cut straight into paid social.</p></div>
+      <div><h3>The marketer</h3><p>Fashion marketing at SCAD. I shoot with the ad in mind: a hook in the first two seconds, the product in frame, and formats your social team can use right away.</p></div>
     </div>
   </section>
 
   <section class="wrap sec" aria-label="What I deliver">
-    <div class="sec-head"><h2>What I deliver</h2><p>No posting needed. You own the footage you pay for.</p></div>
+    <div class="sec-head"><h2>What I deliver</h2><p>Organic social use included. Paid ads quoted separately.</p></div>
     <ul class="offer">
-      <li><b>Product videos</b><span>Boot tests, first touches, strikes, footwork</span></li>
+      <li><b>Mini campaign</b><span>3 videos and 5 stills built around one idea</span></li>
+      <li><b>Product videos</b><span>Boot tests, first touches, strikes, footwork. Raw or edited</span></li>
       <li><b>Unboxing and lace-up</b><span>Box to pitch in one sequence</span></li>
       <li><b>Stills</b><span>Hero, detail and in-play photos</span></li>
-      <li><b>Both formats</b><span>Vertical 9:16 and wide 16:9, raw or edited</span></li>
     </ul>
   </section>
 
   <section class="wrap" id="contact" aria-label="Contact">
     <div class="contact">
       <span class="label">Contact</span>
-      <h2>Send a product. I'll send the footage.</h2>
+      <h2>Send a product. Get a campaign.</h2>
       <div class="row"><b>Email</b><span id="email">cameronbarnwellwork@gmail.com</span><button class="cbtn" type="button" data-copy="email">Copy</button></div>
+      <div class="row"><b>Rates</b><span>On request. Brand covers shipping both ways.</span><span></span></div>
       <div class="row"><b>Portfolio</b><a href="./">Full background and campaign work</a><span></span></div>
       <div class="toast" id="toast" role="status"></div>
       <div class="sig" aria-hidden="true">Cameron B.</div>
