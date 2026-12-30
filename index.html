@@ -6,6 +6,7 @@
 <meta property="og:description" content="Product and brand marketing for football and fashion, from the product line to the launch.">
 <meta name="claude:search" content="A portfolio for a fashion marketing student and former soccer player, styled like a black-and-white dossier of case files. Visitors scroll through football and fashion projects with flip-through decks, page-turning digital magazines, a cleat-design pinboard and a rolling timeline of a playing career. Also known as a creative resume or product and brand marketing portfolio.">
 <meta property="og:type" content="website">
+<meta name="robots" content="index, follow, noimageindex, noai, noimageai">
 <meta property="og:image" content="https://cameronbarnwellportfolio.com/img/portrait.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -555,7 +556,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .cue{display:none}
 }
 
-/* FILE 05 · Boot Room pinboard */
+/* FILE 06 · Boot Room pinboard */
 .bboard{position:relative;margin-top:4px;padding:clamp(22px,3vw,44px) clamp(16px,3vw,44px) clamp(28px,3vw,48px);background-color:#ebe7de;background-image:radial-gradient(rgba(0,0,0,.08) 1px,transparent 1.3px);background-size:14px 14px;border:1px solid var(--rule)}
 .cluster{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px 26px;align-items:start}
 .cluster+.cluster{margin-top:72px;padding-top:40px;border-top:1px dashed var(--rule)}
@@ -581,6 +582,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .lb p{margin:12px 0 0;color:#fff;text-align:center;font-family:var(--hand);font-size:22px}
 .lb-x{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.4);color:#fff;font-size:24px;line-height:1;cursor:pointer}
 @media (max-width:860px){.cluster{gap:34px 16px}.c3,.c4,.c5{grid-column:span 6}.c6,.c7,.c8{grid-column:span 12}.pin.low{margin-top:0}}
+.ph img,.ph video,.pin img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}
+/* FILE 01 · client work: whole images, never cropped, no copyright stamp on client art */
+#client .ph::after,#client .ph::before{content:none!important;display:none!important}
+.ph.wide.full img{aspect-ratio:auto}
+.ph.fit img{aspect-ratio:3/2;object-fit:contain;object-position:50% 50%;background:#fff;mix-blend-mode:normal}
+.ph.third{grid-column:span 4}.ph.quarter{grid-column:span 3}
+.ph.third.fit img{aspect-ratio:5/4}.ph.quarter.fit img{aspect-ratio:16/9}
+.cl-film{margin:0 0 36px}.cl-film video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#f7f1e5;cursor:pointer}
+.cl-row{margin-top:14px;row-gap:24px}
+.cl-foot{margin:18px 0 0;font-size:12px;color:var(--pencil)}
+@media (max-width:860px){.ph.third{grid-column:span 12}.ph.quarter{grid-column:span 6}}
 </style>
 
 <header class="bar">
@@ -641,26 +653,52 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="record wrap" aria-label="Work experience">
   <div class="record-grid">
-    <div><h2>Off the pitch</h2><ul><li>Mahjong-Minded, Freelance Print Production Designer <span>2026–</span></li><li>Nike, Sales Associate <span>2025</span></li></ul></div>
+    <div><h2>Off the pitch</h2><ul><li>Mahjong Minded™, Freelance Designer &amp; E-commerce Builder <span>2026–</span></li><li>Nike, Sales Associate <span>2025</span></li></ul></div>
   </div>
 </section>
 
 <section class="contents wrap" id="files">
   <h2>Files</h2>
   <ol>
-    <li><a href="#nike"><span>01</span>T90 &amp; LV8<span>Nike Football</span><span>Spring 2026</span></a></li>
-    <li><a href="#mizuno"><span>02</span>Mizuno Concrete<span>Mizuno</span><span>Summer 2026</span></a></li>
-    <li><a href="#westwood"><span>03</span>A Riot in Plaid<span>Vivienne Westwood</span><span>Spring 2026</span></a></li>
-    <li><a href="#bdg"><span>04</span>Bend the Rules<span>BDG × Urban Outfitters</span><span>SS27</span></a></li>
-    <li><a href="#boots"><span>05</span>Boot Room<span>Personal + concept</span><span>Ongoing</span></a></li>
+    <li><a href="#client"><span>01</span>Tile by Tile<span>Mahjong Minded™</span><span>2026–</span></a></li>
+    <li><a href="#nike"><span>02</span>T90 &amp; LV8<span>Nike Football</span><span>Spring 2026</span></a></li>
+    <li><a href="#mizuno"><span>03</span>Mizuno Concrete<span>Mizuno</span><span>Summer 2026</span></a></li>
+    <li><a href="#westwood"><span>04</span>A Riot in Plaid<span>Vivienne Westwood</span><span>Spring 2026</span></a></li>
+    <li><a href="#bdg"><span>05</span>Bend the Rules<span>BDG × Urban Outfitters</span><span>SS27</span></a></li>
+    <li><a href="#boots"><span>06</span>Boot Room<span>Personal + concept</span><span>Ongoing</span></a></li>
   </ol>
 </section>
 
 <div class="wrap">
 
-<!-- FILE 01 -->
+<!-- FILE 01: freelance client work, Mahjong Minded, shown with a placeholder logo -->
+<article class="file" id="client"><div class="sheet">
+  <div class="file-head"><span class="label">File 01</span><span><b>Client</b>Mahjong Minded™</span><span><b>When</b>2026–</span><span><b>Role</b>Tile production design, brand and web design</span></div>
+  <div class="file-top"><h2 class="H">Tile by Tile</h2><p>Real client work: getting a new luxury mahjong brand ready to make its tiles and open its store.</p></div>
+  <figure class="ph cl-film reveal"><video class="btsv" controlslist="nodownload" disablepictureinpicture muted playsinline preload="none" poster="img/client/opening.jpg" data-src="img/client/opening.mp4" aria-label="Storefront opening animation: a green mat unrolls, a gold emblem appears, plum branches grow in and petals fall"></video><figcaption>The storefront's opening animation, designed and built in code. Tap to replay.</figcaption></figure>
+  <div class="case"><div><b>Goal</b><p>Turn concept art into tiles a factory can make, and give the brand a storefront to launch from.</p></div><div><b>Insight</b><p>The concept art looked finished but couldn't be made: about 145 pixels per tile, when the factory needed clean vectors.</p></div><div><b>What I built</b><p>Three tile sets, 149 tiles, rebuilt for print and engraving. Then a four-page animated storefront, designed for Shopify and built with AI.</p></div><div><b>Outcome</b><p>300 labeled factory files for one set alone, in three production versions, and a working store preview. Launch is next.</p></div></div>
+  <div class="grid">
+    <figure class="ph wide full reveal"><img src="img/client/menu.jpg" alt="The storefront menu: four mahjong tiles standing in a gold rack for Home, Our Story, Shop and Contact" loading="lazy"><span class="note write d1" style="left:0;top:-32px">the menu is made of tiles</span><figcaption>Each tile flips to its jade back on hover</figcaption></figure>
+    <figure class="ph half fit reveal"><img src="img/client/xmas-before.jpg" alt="The concept sheet for the Christmas tile set" loading="lazy"><span class="note write d1" style="left:0;top:-32px">what I was given</span><figcaption>Before: one concept sheet</figcaption></figure>
+    <figure class="ph half fit reveal"><img src="img/client/xmas-after.jpg" alt="The finished Christmas set: 49 centered tiles with framed borders" loading="lazy"><span class="note write d2" style="left:0;top:-32px">what the factory got</span><figcaption>After: 49 print-ready tiles</figcaption></figure>
+    <figure class="ph half fit reveal"><img src="img/client/reindeer.jpg" alt="Left, the original elk tile. Right, the redrawn reindeer tile" loading="lazy"><span class="note write d1" style="left:0;top:-32px">elk → reindeer</span><figcaption>Client note: the elk should be a reindeer</figcaption></figure>
+    <figure class="ph half fit reveal"><img src="img/client/dragons.jpg" alt="The reindeer in red, green and white versions" loading="lazy"><figcaption>Redrawn as a vector in three colorways</figcaption></figure>
+    <figure class="ph half fit reveal"><img src="img/client/garden-print.jpg" alt="A garden-themed set of 50 tiles in full color" loading="lazy"><span class="note write d1" style="left:0;top:-32px">one design, two methods</span><figcaption>UV print: CMYK with 0.125 in bleed</figcaption></figure>
+    <figure class="ph half fit reveal"><img src="img/client/garden-engrave.jpg" alt="The same 50 tiles as black line art" loading="lazy"><figcaption>Laser or CNC engraving: one merged path per tile</figcaption></figure>
+  </div>
+  <div class="strip-label"><b>One set, three ways to make it</b><span>50 tiles × 3 versions × 2 file types = 300 files</span></div>
+  <div class="grid cl-row">
+    <figure class="ph third fit reveal"><img src="img/client/v1-engrave.jpg" alt="Tile set in black and white for engraving" loading="lazy"><figcaption>1 · Engrave only</figcaption></figure>
+    <figure class="ph third fit reveal"><img src="img/client/v2-paint.jpg" alt="Tile set with separate color layers for paint fill" loading="lazy"><figcaption>2 · Engrave and paint fill</figcaption></figure>
+    <figure class="ph third fit reveal"><img src="img/client/v3-uv.jpg" alt="Tile set in full color for UV printing" loading="lazy"><figcaption>3 · Engrave, then UV print</figcaption></figure>
+  </div>
+  <dl class="specs"><div><dt>Tiles</dt><dd>3 sets, 149 tiles</dd></div><div><dt>Production</dt><dd>CMYK, bleed, merged paths, EPS and SVG</dd></div><div><dt>Web</dt><dd>4 pages, responsive, reduced-motion support</dd></div><div><dt>Status</dt><dd>Pre-launch</dd></div></dl>
+  <p class="cl-foot">Mahjong Minded™ is a trademark of its owner. All rights in the brand and artwork are reserved by their owners. Logo and name in the images are placeholders. Watermarked, reduced-size samples: please do not copy, reproduce or use them to train AI.</p>
+</div></article>
+
+<!-- FILE 02 -->
 <article class="file" id="nike"><div class="sheet">
-  <div class="file-head"><span class="label">File 01</span><span><b>Brand</b>Nike Football (student concept)</span><span><b>When</b>Spring 2026</span><span><b>Role</b>Concept, creative direction, styling, BTS content</span></div>
+  <div class="file-head"><span class="label">File 02</span><span><b>Brand</b>Nike Football (student concept)</span><span><b>When</b>Spring 2026</span><span><b>Role</b>Concept, creative direction, styling, BTS content</span></div>
   <div class="file-top"><h2 class="H">T90 &amp; LV8</h2><p>"Poetry in Motion." A full mock campaign, from storyboard to final ad.</p></div>
   <div class="case"><div><b>Goal</b><p>Launch two boots, the T90 and the LV8, as one campaign.</p></div><div><b>Insight</b><p>Two boots, two ways to play: precision and speed. "Poetry in Motion" ties them together.</p></div><div><b>What I built</b><p>The storyboard, styling, a shoot at Daffin Park, behind-the-scenes content, a poster and the final ad.</p></div><div><b>Outcome</b><p>A 22-slide campaign deck, plus poster, web and ad assets.</p></div></div>
   <div class="grid">
@@ -682,9 +720,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <dl class="specs"><div><dt>Crew</dt><dd>Drew, Talbot</dd></div><div><dt>Location</dt><dd>Savannah, GA</dd></div><div><dt>Statement</dt><dd>Poetry in Motion</dd></div><div><dt>Output</dt><dd>Poster, web, ad</dd></div></dl>
 </div></article>
 
-<!-- FILE 02 -->
+<!-- FILE 03 -->
 <article class="file" id="mizuno"><div class="sheet">
-  <div class="file-head"><span class="label">File 02</span><span><b>Brand</b>Mizuno (student concept)</span><span><b>When</b>Summer 2026</span><span><b>Role</b>Brand, trend and market strategy</span></div>
+  <div class="file-head"><span class="label">File 03</span><span><b>Brand</b>Mizuno (student concept)</span><span><b>When</b>Summer 2026</span><span><b>Role</b>Brand, trend and market strategy</span></div>
   <div class="file-top"><h2 class="H">Mizuno Concrete</h2><p>Mizuno's K-Leather heritage, taken off the grass and onto concrete.</p></div>
   <div class="case"><div><b>Goal</b><p>Take Mizuno's boot heritage off the pitch and into street football.</p></div><div><b>Insight</b><p>Premium street footwear at $160–220 is an empty space on the price map.</p></div><div><b>What I built</b><p>Trend research, an 8-style capsule at about 71% markup, a competitive price map and a DTC-first launch plan with a 500-unit founder's drop.</p></div><div><b>Outcome</b><p>A two-part case study with a $3.2M year-one US revenue target.</p></div></div>
   <div class="grid">
@@ -702,12 +740,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <dl class="specs"><div><dt>Course</dt><dd>FASM 245 · Prof. Keys</dd></div><div><dt>Year-1 target</dt><dd>$3.2M US revenue</dd></div><div><dt>Target</dt><dd>The Concrete Baller, 18–26</dd></div><div><dt>Output</dt><dd>2-part case study</dd></div></dl>
 </div></article>
 
-<!-- FILE 03: film plays through on arrival, then swipes to stills + bio -->
+<!-- FILE 04: film plays through on arrival, then swipes to stills + bio -->
 <section class="film-room" id="westwood" aria-label="A Riot in Plaid, Vivienne Westwood">
   <div class="fr-track">
     <div class="fr-panel film">
       <video id="riotV" muted playsinline preload="none" poster="img/riot-poster.jpg" data-src="img/riot-film.mp4"></video>
-      <div class="fr-top"><span>File 03 · Vivienne Westwood</span><span id="riotTime">0:00 / 1:15</span></div>
+      <div class="fr-top"><span>File 04 · Vivienne Westwood</span><span id="riotTime">0:00 / 1:15</span></div>
       <div class="fr-bottom">
         <h2 class="H">A Riot in Plaid</h2>
         <div class="fr-btns"><button class="sound" type="button" id="riotSound">Sound on</button><button class="sound" type="button" id="riotSkip">Stills + bio →</button></div>
@@ -717,7 +755,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="fr-panel stills" aria-label="Stills and credits">
       <div class="bio">
         <div>
-          <span class="label">File 03</span>
+          <span class="label">File 04</span>
           <h2 class="H" style="margin-top:16px">A Riot in Plaid</h2>
           <p>Vivienne Westwood editorial and fashion film. Break, don't fade.</p>
         </div>
@@ -742,9 +780,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <p class="mag-credit">Editorial designed by <a href="https://www.instagram.com/unrulyyfemme" target="_blank" rel="noopener">Georgia Boyette</a> · vibe coded by Cameron with AI</p>
 </div></div>
 
-<!-- FILE 04 -->
+<!-- FILE 05 -->
 <article class="file" id="bdg"><div class="sheet">
-  <div class="file-head"><span class="label">File 04</span><span><b>Brand</b>BDG × Urban Outfitters (student concept)</span><span><b>When</b>SS27 · Women's</span><span><b>Role</b>Concept, trend and product development</span></div>
+  <div class="file-head"><span class="label">File 05</span><span><b>Brand</b>BDG × Urban Outfitters (student concept)</span><span><b>When</b>SS27 · Women's</span><span><b>Role</b>Concept, trend and product development</span></div>
   <div class="file-top"><h2 class="H">Bend the Rules</h2><p>Bend It Like Beckham meets the 2027 Women's World Cup: a costed, tech-packed women's denim line for BDG.</p></div>
   <div class="case"><div><b>Goal</b><p>A women's denim line for BDG, timed to the 2027 Women's World Cup.</p></div><div><b>Insight</b><p>College students into soccer want pieces that work on and off the pitch.</p></div><div><b>What I built</b><p>Research, the concept, the Bend Line print, CADs, a tech pack, costing (the Midfielder Barrel Jean: $26.39 landed, $88 retail) and the Kickoff go-to-market plan.</p></div><div><b>Outcome</b><p>An A on all four parts of the series, then a product development edition revised from professor feedback.</p></div></div>
   <div class="grid">
@@ -768,9 +806,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <dl class="specs"><div><dt>Course</dt><dd>FASM 310 · Prof. Marissa Maximo</dd></div><div><dt>Series</dt><dd>Final of a four-part series · A on all four parts</dd></div><div><dt>Edition</dt><dd>Product development, revised from professor feedback</dd></div><div><dt>Target</dt><dd>College students into soccer, on and off the pitch</dd></div><div><dt>Output</dt><dd>Research, concept, print, CADs, tech pack, costing, launch</dd></div></dl>
 </div></article>
 
-<!-- FILE 05 -->
+<!-- FILE 06 -->
 <article class="file boot" id="boots"><div class="sheet">
-  <div class="file-head"><span class="label">File 05</span><span><b>Client</b>Personal + concept</span><span><b>When</b>Ongoing</span><span><b>Role</b>Sketch, colorway, concept</span></div>
+  <div class="file-head"><span class="label">File 06</span><span><b>Client</b>Personal + concept</span><span><b>When</b>Ongoing</span><span><b>Role</b>Sketch, colorway, concept</span></div>
   <div class="file-top"><h2 class="H">Boot Room</h2><p>Cleats as a canvas. Every pair says where it's from: a city, a club or a country.</p></div>
   <div class="bboard">
     <div class="cluster">
@@ -788,13 +826,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <p class="bboard-foot">Fan concepts. Not affiliated with any club, league or brand. Sketches drawn in Procreate; renders made with AI from my direction.</p>
   </div>
 </div></article>
-<!-- FILE 06 (hidden until the owners approve): mahjong startup client project.
-<article class="file" id="client"><div class="sheet">
-  <div class="file-head"><span class="label">File 06</span><span><b>Client</b>[Startup name]</span><span><b>When</b>2026–27</span><span><b>Role</b>Tile production design, Shopify store, social media</span></div>
-  <div class="file-top"><h2 class="H">[Project title]</h2><p>[One line on the brand and what I built.]</p></div>
-  <div class="case"><div><b>Goal</b><p>[ ]</p></div><div><b>Insight</b><p>[ ]</p></div><div><b>What I built</b><p>Tile production design, the Shopify store and the social channels, built with AI.</p></div><div><b>Outcome</b><p>[Launch numbers: visits, followers, orders]</p></div></div>
-</div></article>
--->
+
 <dialog class="lb" id="bootLb" aria-label="Cleat design, full size"><button type="button" class="lb-x" aria-label="Close">×</button><img alt=""><p></p></dialog>
 
 
@@ -839,9 +871,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Cameron Barnwell</span><span>Savannah, GA</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Cameron Barnwell. All rights reserved. Client and brand marks belong to their owners.</span><span>Savannah, GA</span></div></footer>
 
 <script src="js/page-flip.js"></script>
+<script>
+// discourage casual saving of the work: no right-click or drag on images and video
+['contextmenu','dragstart'].forEach(function(t){document.addEventListener(t,function(e){if(e.target.closest&&e.target.closest('img,video,.ph,.td-stage,.desk,.pin'))e.preventDefault()})});
+</script>
 <script>
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
