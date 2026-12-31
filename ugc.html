@@ -42,7 +42,10 @@ a{color:inherit}
 
 .top{padding-block:56px 28px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
 .top h1{margin:12px 0 0;font-size:clamp(40px,7vw,92px);line-height:.95;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
-.top p{margin:0;font-size:clamp(18px,1.7vw,22px);line-height:1.4;max-width:34ch;justify-self:end}
+.top p{margin:0;font-size:clamp(18px,1.7vw,22px);line-height:1.4;max-width:34ch}
+.top .intro{justify-self:end}
+.cta{display:inline-block;margin-top:20px;border:1px solid var(--ink);background:var(--ink);color:var(--sheet);padding:14px 20px;font-weight:600;text-decoration:none}
+.cta:hover{background:var(--sheet);color:var(--ink)}
 
 .feature{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 64px;align-items:end;padding-block:8px 72px}
 .feature .pair{display:block;width:100%;height:auto;border:1px solid var(--ink);margin-bottom:32px}
@@ -50,6 +53,8 @@ a{color:inherit}
 .feature p{margin:0 0 20px;font-size:clamp(18px,1.7vw,22px);line-height:1.4;max-width:34ch}
 .feature .more{display:inline-block;border:1px solid var(--ink);background:var(--sheet);padding:12px 18px;font-weight:600;text-decoration:none}
 .feature .more:hover{background:var(--ink);color:var(--sheet)}
+.feature.flip{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.feature.flip .clip{order:2}
 .feature small{display:block;margin-top:20px;font-size:14px;color:var(--pencil)}
 .clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-block:8px 24px}
 .clip{margin:0;min-width:0}
@@ -96,11 +101,12 @@ footer{padding-block:0 40px;font-size:14px;color:var(--pencil)}
 
 @media (max-width:900px){
   .top{grid-template-columns:minmax(0,1fr)}
-  .top p{justify-self:start}
+  .top .intro{justify-self:start}
   .clips{grid-template-columns:repeat(3,minmax(72%,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
   .clip{scroll-snap-align:start}
   .stills{grid-template-columns:minmax(0,1fr)}
-  .feature{grid-template-columns:minmax(0,1fr);padding-bottom:56px}
+  .feature,.feature.flip{grid-template-columns:minmax(0,1fr);padding-bottom:56px}
+  .feature.flip .clip{order:0}
   .why,.offer{grid-template-columns:minmax(0,1fr)}
   .offer li:nth-child(even){padding-left:0;border-left:0}
 }
@@ -125,7 +131,10 @@ footer{padding-block:0 40px;font-size:14px;color:var(--pencil)}
       <span class="label">Football UGC</span>
       <h1>The product is the star.</h1>
     </div>
-    <p>Boots, balls and gear in real play, shot by someone who has played the game for 18 years. You ship the product, I shoot the campaign, you post it.</p>
+    <div class="intro">
+      <p>Boots, balls and gear in real play, shot by someone who has played the game for 18 years. You ship the product, I shoot the campaign, you post it.</p>
+      <a class="cta" href="mailto:cameronbarnwellwork@gmail.com?subject=Project%20for%20Cameron">Email me about a project</a>
+    </div>
   </section>
 
   <section class="wrap feature" id="clips" aria-label="Featured film">
@@ -143,6 +152,22 @@ footer{padding-block:0 40px;font-size:14px;color:var(--pencil)}
       <p>Lace up, play, take them off. One pair, one ball, one driveway.</p>
       <a class="more" href="img/ugc/ugc-00_LV8.mp4">Watch the 15-second ad</a>
       <small>Personal project. Not affiliated with Nike.</small>
+    </div>
+  </section>
+
+  <section class="wrap feature flip" id="ball" aria-label="Ball ad">
+    <figure class="clip">
+      <div class="frame">
+        <video src="img/ugc/ugc-04_Select.mp4" poster="img/ugc/ugc-04_Select.jpg" muted loop playsinline preload="metadata" data-auto aria-label="Ball ad: he fumbles an off-brand ball and kicks it away, then juggles a green and white Select ball cleanly in front of a garage"></video>
+        <button class="snd" type="button" aria-pressed="false">Sound on</button>
+      </div>
+      <figcaption><b>Select</b><span>Ball ad, 27s</span></figcaption>
+    </figure>
+    <div>
+      <span class="label">Finished ad</span>
+      <h2>Same guy.<br>Better ball.</h2>
+      <p>One take, two balls, one joke. You get it with the sound off.</p>
+      <small>Personal project. Not affiliated with Select.</small>
     </div>
   </section>
 
