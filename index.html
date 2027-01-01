@@ -556,7 +556,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .cue{display:none}
 }
 
-/* FILE 06 · Boot Room pinboard */
+/* FILE 07 · Boot Room pinboard */
 .bboard{position:relative;margin-top:4px;padding:clamp(22px,3vw,44px) clamp(16px,3vw,44px) clamp(28px,3vw,48px);background-color:#ebe7de;background-image:radial-gradient(rgba(0,0,0,.08) 1px,transparent 1.3px);background-size:14px 14px;border:1px solid var(--rule)}
 .cluster{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px 26px;align-items:start}
 .cluster+.cluster{margin-top:72px;padding-top:40px;border-top:1px dashed var(--rule)}
@@ -605,6 +605,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 /* keep the buttons under the sticky menu */
 .ci-box,.desk,.td-stage{isolation:isolate}
 @media (max-width:860px){.ci{bottom:10px}.ci-box .ci,.cl-vids .ci-box .ci{position:static;display:block;min-height:44px;margin:10px 0 2px;padding:0 18px;font-size:13px;box-shadow:none}}
+/* File 02: phones you can use */
+.mp-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,44px);margin:0 auto 48px;max-width:1040px}
+.mp{margin:0;min-width:0}.mp figcaption{font-size:13px;color:var(--pencil);padding-top:10px;text-align:center}
+.mp-screen{position:relative;isolation:isolate;aspect-ratio:1/2;overflow:hidden;background:#fff;border:8px solid #14151c;border-radius:34px;box-shadow:0 24px 40px -26px rgba(0,0,0,.6)}
+.mp-screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.mp-screen iframe{position:absolute;left:0;top:0;width:390px;height:780px;border:0;background:#fff;transform-origin:0 0}
+.mp-screen .ci{bottom:13%}
+#maple .strip-label{margin-bottom:22px}#maple .ph::after{display:none}
+.mp-proof{margin-top:8px}.ph.third.fit.reveal img[src*="maple"]{padding:10px}
+.mp-links{display:flex;flex-wrap:wrap;gap:12px;margin:36px 0 8px}
+.mp-links a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid var(--ink);font-weight:600;font-size:15px;text-decoration:none;color:var(--ink)}
+.mp-links a:first-child,.mp-links a:hover{background:var(--ink);color:var(--sheet)}
+@media (max-width:860px){.mp-row{grid-template-columns:minmax(0,320px);justify-content:center;gap:32px}}
 </style>
 
 <header class="bar">
@@ -673,11 +686,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <h2>Files</h2>
   <ol>
     <li><a href="#client"><span>01</span>Tile by Tile<span>Mahjong Minded™</span><span>2026–</span></a></li>
-    <li><a href="#nike"><span>02</span>T90 &amp; LV8<span>Nike Football</span><span>Spring 2026</span></a></li>
-    <li><a href="#mizuno"><span>03</span>Mizuno Concrete<span>Mizuno</span><span>Summer 2026</span></a></li>
-    <li><a href="#westwood"><span>04</span>A Riot in Plaid<span>Vivienne Westwood</span><span>Spring 2026</span></a></li>
-    <li><a href="#bdg"><span>05</span>Bend the Rules<span>BDG × Urban Outfitters</span><span>SS27</span></a></li>
-    <li><a href="#boots"><span>06</span>Boot Room<span>Personal + concept</span><span>Ongoing</span></a></li>
+    <li><a href="#maple"><span>02</span>Maple Street<span>Healthcare concept</span><span>January 2027</span></a></li>
+    <li><a href="#nike"><span>03</span>T90 &amp; LV8<span>Nike Football</span><span>Spring 2026</span></a></li>
+    <li><a href="#mizuno"><span>04</span>Mizuno Concrete<span>Mizuno</span><span>Summer 2026</span></a></li>
+    <li><a href="#westwood"><span>05</span>A Riot in Plaid<span>Vivienne Westwood</span><span>Spring 2026</span></a></li>
+    <li><a href="#bdg"><span>06</span>Bend the Rules<span>BDG × Urban Outfitters</span><span>SS27</span></a></li>
+    <li><a href="#boots"><span>07</span>Boot Room<span>Personal + concept</span><span>Ongoing</span></a></li>
   </ol>
 </section>
 
@@ -713,9 +727,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <p class="cl-foot">Mahjong Minded™ is a trademark of its owner. All rights in the brand and artwork are reserved by their owners. Logo and name in the images are placeholders. Watermarked, reduced-size samples: please do not copy, reproduce or use them to train AI.</p>
 </div></article>
 
-<!-- FILE 02 -->
+<!-- FILE 02: Maple Street, healthcare concept with usability testing -->
+<article class="file" id="maple"><div class="sheet">
+  <div class="file-head"><span class="label">File 02</span><span><b>Project</b>Maple Street (concept clinic)</span><span><b>When</b>January 2027</span><span><b>Role</b>Brief, design rules, usability testing</span></div>
+  <div class="file-top"><h2 class="H">Maple Street</h2><p>A patient portal for people over 50. Every screen gives the answer first, in plain words. I tested it, fixed it and tested it again.</p></div>
+  <div class="strip-label"><b>Two working demos</b><span>Press a button and use them right here</span></div>
+  <div class="mp-row">
+    <figure class="mp"><div class="mp-screen" data-demo="maple-street/text-demo/index.html" data-title="Maple Street text message demo"><img src="img/maple/text.jpg" alt="A text from Maple Street Clinic asking Mrs. Carter if she can come to her visit" width="780" height="1560" loading="lazy"></div><figcaption>1 · It starts with one text</figcaption></figure>
+    <figure class="mp"><div class="mp-screen" data-demo="maple-street/index.html" data-title="Maple Street patient portal demo"><img src="img/maple/portal.jpg" alt="The portal home screen asking: Can you come to your visit? Yes, or No, change it" width="780" height="1560" loading="lazy"></div><figcaption>2 · The full portal: visits, results, insurance</figcaption></figure>
+    <figure class="mp"><div class="mp-screen" ><img src="img/maple/result.jpg" alt="A blood sugar result that says A little high above the number 5.9 percent" width="780" height="1560" loading="lazy"></div><figcaption>3 · The answer comes before the number</figcaption></figure>
+  </div>
+  <div class="case"><div><b>Goal</b><p>Help people over 50 confirm a visit, read a test result and check a bill without calling for help.</p></div><div><b>Insight</b><p>In round 1, all three testers paused at the privacy code. My best guess: it didn't say why it was there or what the button would do.</p></div><div><b>What I built</b><p>A text message flow, a working portal and a case study. I wrote the brief, set the design rules and ran the tests. AI wrote the code.</p></div><div><b>Outcome</b><p>In round 2, nobody paused. The middle time to find a test result went from 22 to 10 seconds. Same three people, so some of that is practice.</p></div></div>
+  <div class="grid mp-proof">
+    <figure class="ph third fit reveal"><img src="img/maple/before.jpg" alt="Round 1 code screen, titled One quick step, with a button reading Use code 4821" loading="lazy"><figcaption>Before: 3 of 3 paused</figcaption></figure>
+    <figure class="ph third fit reveal"><img src="img/maple/after.jpg" alt="Round 2 code screen, titled Open your test results, with a button reading Open my results" loading="lazy"><figcaption>After: 0 of 3 paused</figcaption></figure>
+    <figure class="ph third fit reveal"><img src="img/maple/chart.jpg" alt="Time to find a test result, round 1 then round 2. Age 54: 20 then 10 seconds. Age 57: 30 then 15. Age 66: 22 then 10." loading="lazy"><figcaption>Each tester, round 1 and round 2</figcaption></figure>
+  </div>
+  <div class="mp-links"><a href="maple-street/case-study/index.html">Read the case study</a><a href="maple-street/index.html">Open the full portal</a></div>
+  <dl class="specs"><div><dt>Testing</dt><dd>3 people, ages 54 to 66, 2 rounds</dd></div><div><dt>Tasks</dt><dd>4 each, all finished</dd></div><div><dt>Built with</dt><dd>HTML, CSS and JavaScript, written with AI</dd></div><div><dt>Status</dt><dd>Concept. Patient data is made up, the testing was real</dd></div></dl>
+</div></article>
+
+<!-- FILE 03 -->
 <article class="file" id="nike"><div class="sheet">
-  <div class="file-head"><span class="label">File 02</span><span><b>Brand</b>Nike Football (student concept)</span><span><b>When</b>Spring 2026</span><span><b>Role</b>Concept, creative direction, styling, BTS content</span></div>
+  <div class="file-head"><span class="label">File 03</span><span><b>Brand</b>Nike Football (student concept)</span><span><b>When</b>Spring 2026</span><span><b>Role</b>Concept, creative direction, styling, BTS content</span></div>
   <div class="file-top"><h2 class="H">T90 &amp; LV8</h2><p>"Poetry in Motion." A full mock campaign, from storyboard to final ad.</p></div>
   <div class="case"><div><b>Goal</b><p>Launch two boots, the T90 and the LV8, as one campaign.</p></div><div><b>Insight</b><p>Two boots, two ways to play: precision and speed. "Poetry in Motion" ties them together.</p></div><div><b>What I built</b><p>The storyboard, styling, a shoot at Daffin Park, behind-the-scenes content, a poster and the final ad.</p></div><div><b>Outcome</b><p>A 22-slide campaign deck, plus poster, web and ad assets.</p></div></div>
   <div class="grid">
@@ -737,9 +771,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <dl class="specs"><div><dt>Crew</dt><dd>Drew, Talbot</dd></div><div><dt>Location</dt><dd>Savannah, GA</dd></div><div><dt>Statement</dt><dd>Poetry in Motion</dd></div><div><dt>Output</dt><dd>Poster, web, ad</dd></div></dl>
 </div></article>
 
-<!-- FILE 03 -->
+<!-- FILE 04 -->
 <article class="file" id="mizuno"><div class="sheet">
-  <div class="file-head"><span class="label">File 03</span><span><b>Brand</b>Mizuno (student concept)</span><span><b>When</b>Summer 2026</span><span><b>Role</b>Brand, trend and market strategy</span></div>
+  <div class="file-head"><span class="label">File 04</span><span><b>Brand</b>Mizuno (student concept)</span><span><b>When</b>Summer 2026</span><span><b>Role</b>Brand, trend and market strategy</span></div>
   <div class="file-top"><h2 class="H">Mizuno Concrete</h2><p>Mizuno's K-Leather heritage, taken off the grass and onto concrete.</p></div>
   <div class="case"><div><b>Goal</b><p>Take Mizuno's boot heritage off the pitch and into street football.</p></div><div><b>Insight</b><p>Premium street footwear at $160–220 is an empty space on the price map.</p></div><div><b>What I built</b><p>Trend research, an 8-style capsule at about 71% markup, a competitive price map and a DTC-first launch plan with a 500-unit founder's drop.</p></div><div><b>Outcome</b><p>A two-part case study with a $3.2M year-one US revenue target.</p></div></div>
   <div class="grid">
@@ -757,12 +791,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <dl class="specs"><div><dt>Course</dt><dd>FASM 245 · Prof. Keys</dd></div><div><dt>Year-1 target</dt><dd>$3.2M US revenue</dd></div><div><dt>Target</dt><dd>The Concrete Baller, 18–26</dd></div><div><dt>Output</dt><dd>2-part case study</dd></div></dl>
 </div></article>
 
-<!-- FILE 04: film plays through on arrival, then swipes to stills + bio -->
+<!-- FILE 05: film plays through on arrival, then swipes to stills + bio -->
 <section class="film-room" id="westwood" aria-label="A Riot in Plaid, Vivienne Westwood">
   <div class="fr-track">
     <div class="fr-panel film">
       <video id="riotV" muted playsinline preload="none" poster="img/riot-poster.jpg" data-src="img/riot-film.mp4"></video>
-      <div class="fr-top"><span>File 04 · Vivienne Westwood</span><span id="riotTime">0:00 / 1:15</span></div>
+      <div class="fr-top"><span>File 05 · Vivienne Westwood</span><span id="riotTime">0:00 / 1:15</span></div>
       <div class="fr-bottom">
         <h2 class="H">A Riot in Plaid</h2>
         <div class="fr-btns"><button class="sound" type="button" id="riotSound">Sound on</button><button class="sound" type="button" id="riotSkip">Stills + bio →</button></div>
@@ -772,7 +806,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="fr-panel stills" aria-label="Stills and credits">
       <div class="bio">
         <div>
-          <span class="label">File 04</span>
+          <span class="label">File 05</span>
           <h2 class="H" style="margin-top:16px">A Riot in Plaid</h2>
           <p>Vivienne Westwood editorial and fashion film. Break, don't fade.</p>
         </div>
@@ -797,9 +831,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <p class="mag-credit">Editorial designed by <a href="https://www.instagram.com/unrulyyfemme" target="_blank" rel="noopener">Georgia Boyette</a> · vibe coded by Cameron with AI</p>
 </div></div>
 
-<!-- FILE 05 -->
+<!-- FILE 06 -->
 <article class="file" id="bdg"><div class="sheet">
-  <div class="file-head"><span class="label">File 05</span><span><b>Brand</b>BDG × Urban Outfitters (student concept)</span><span><b>When</b>SS27 · Women's</span><span><b>Role</b>Concept, trend and product development</span></div>
+  <div class="file-head"><span class="label">File 06</span><span><b>Brand</b>BDG × Urban Outfitters (student concept)</span><span><b>When</b>SS27 · Women's</span><span><b>Role</b>Concept, trend and product development</span></div>
   <div class="file-top"><h2 class="H">Bend the Rules</h2><p>Bend It Like Beckham meets the 2027 Women's World Cup: a costed, tech-packed women's denim line for BDG.</p></div>
   <div class="case"><div><b>Goal</b><p>A women's denim line for BDG, timed to the 2027 Women's World Cup.</p></div><div><b>Insight</b><p>College students into soccer want pieces that work on and off the pitch.</p></div><div><b>What I built</b><p>Research, the concept, the Bend Line print, CADs, a tech pack, costing (the Midfielder Barrel Jean: $26.39 landed, $88 retail) and the Kickoff go-to-market plan.</p></div><div><b>Outcome</b><p>An A on all four parts of the series, then a product development edition revised from professor feedback.</p></div></div>
   <div class="grid">
@@ -823,9 +857,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <dl class="specs"><div><dt>Course</dt><dd>FASM 310 · Prof. Marissa Maximo</dd></div><div><dt>Series</dt><dd>Final of a four-part series · A on all four parts</dd></div><div><dt>Edition</dt><dd>Product development, revised from professor feedback</dd></div><div><dt>Target</dt><dd>College students into soccer, on and off the pitch</dd></div><div><dt>Output</dt><dd>Research, concept, print, CADs, tech pack, costing, launch</dd></div></dl>
 </div></article>
 
-<!-- FILE 06 -->
+<!-- FILE 07 -->
 <article class="file boot" id="boots"><div class="sheet">
-  <div class="file-head"><span class="label">File 06</span><span><b>Client</b>Personal + concept</span><span><b>When</b>Ongoing</span><span><b>Role</b>Sketch, colorway, concept</span></div>
+  <div class="file-head"><span class="label">File 07</span><span><b>Client</b>Personal + concept</span><span><b>When</b>Ongoing</span><span><b>Role</b>Sketch, colorway, concept</span></div>
   <div class="file-top"><h2 class="H">Boot Room</h2><p>Cleats as a canvas. Every pair says where it's from: a city, a club or a country.</p></div>
   <div class="bboard">
     <div class="cluster">
@@ -1171,6 +1205,15 @@ d.addEventListener('click',function(e){if(e.target===d)d.close();});})();
   document.querySelectorAll('#client video').forEach(function(v){
     var box=document.createElement('div');box.className='ci-box';v.parentNode.insertBefore(box,v);box.appendChild(v);
     make(box,'replay the animation',function(){v._vis=true;(window.__loadVid?window.__loadVid(v):Promise.resolve()).then(function(){v.currentTime=0;var r=v.play();if(r&&r.catch)r.catch(function(){})})},false);
+  });
+  // Maple Street: swap the picture for the working demo
+  document.querySelectorAll('[data-demo]').forEach(function(h){
+    var b=make(h,'use the '+h.dataset.title,function(){
+      var f=document.createElement('iframe');f.title=h.dataset.title;f.src=h.dataset.demo;
+      function fit(){f.style.transform='scale('+(h.clientWidth/390)+')'}
+      fit();window.addEventListener('resize',fit);
+      f.addEventListener('load',function(){var i=h.querySelector('img');if(i)i.style.visibility='hidden';f.focus({preventScroll:true})});h.appendChild(f);
+    },true);
   });
   // boot room: open the first pair full size
   var pin=document.querySelector('#boots .pin');

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Appointment help demo</title>
+<meta name="description" content="Concept project: a clinic text conversation for older adults, with no app, login, or portal. Simulated messages only.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <div id="strip"><span>Concept project. Nothing is sent.</span><button id="toggle" type="button">For testers</button></div>
+  <div id="main">
+    <section id="phone" aria-label="Patient phone">
+      <div id="top"><strong>Maple Street Clinic</strong><span id="sub" hidden>New text message</span></div>
+      <div id="view"></div>
+      <div id="foot"><button id="help" type="button">Talk to a person</button></div>
+    </section>
+    <section id="side" aria-label="Tester panel">
+      <h1>Appointment help</h1>
+      <p>A demo of confirming or moving a clinic visit by text, with no app, login, or portal. All names, dates, and the clinic are made up.</p>
+      <h2>Run a test</h2>
+      <p>Pick a person and a task, then hand over the phone. The clock starts when they press Start and stops when the task is done.</p>
+      <div class="row">
+        <label>Person<select id="who"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        <label>Round<select id="round"><option>1</option><option selected>2</option></select></label>
+      </div>
+      <div class="row">
+        <button id="t1" class="go" type="button">Task 1: confirm</button>
+        <button id="t2" class="go" type="button">Task 2: change the time</button>
+      </div>
+      <div id="live" hidden><p id="liveText"></p><div class="row"><button id="stop" type="button">Stop, not finished</button><button id="resume" type="button">Back to the phone</button></div></div>
+      <button id="free" class="plain" type="button">Just look around, no timing</button>
+      <h2>Results</h2>
+      <p id="sum"></p>
+      <div class="row"><button id="copy" type="button">Copy results</button></div>
+      <button id="undo" class="plain" type="button" hidden>Undo remove</button>
+      <textarea id="out" rows="6" aria-label="Results as text" readonly hidden></textarea>
+      <div id="list"></div>
+    </section>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
