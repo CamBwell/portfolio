@@ -594,6 +594,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .cl-ways{margin-top:0}.cl-vids{margin-bottom:44px}.cl-vids video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#1a0a14;cursor:pointer}
 .cl-foot{margin:18px 0 0;font-size:12px;color:var(--pencil)}
 @media (max-width:860px){.ph.third{grid-column:span 12}.ph.quarter{grid-column:span 6}}
+/* "Click to interact" buttons on everything you can use */
+.ci{position:absolute;z-index:95;left:50%;bottom:16px;transform:translateX(-50%);border:1px solid #141414;border-radius:999px;background:#f7f5f0;color:#141414;font:600 13px/1 var(--type);letter-spacing:.01em;padding:0 18px;min-height:44px;white-space:nowrap;cursor:pointer;box-shadow:0 6px 18px -6px rgba(0,0,0,.55);transition:opacity .3s,background .2s,color .2s}
+.ci:hover{background:#141414;color:#f7f5f0}
+.ci:focus-visible{outline:2px solid #141414;outline-offset:3px;box-shadow:0 0 0 2px #f7f5f0}
+.ci.off{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.pin .ci{position:absolute;z-index:95;top:22px;right:22px;left:auto;bottom:auto;transform:none;display:block;box-sizing:border-box;width:auto;min-height:44px;padding:0 18px;border:1px solid #141414;border-radius:999px;background:#f7f5f0;color:#141414;font:600 13px/1 var(--type);white-space:nowrap;cursor:pointer;box-shadow:0 6px 18px -6px rgba(0,0,0,.55);transition:opacity .3s,background .2s,color .2s}.pin .ci:hover{background:#141414;color:#f7f5f0}.pin .ci:focus-visible{outline:2px solid #141414;outline-offset:3px}
+.ci-box{position:relative}.ci-box .ci{left:auto;right:12px;bottom:12px;transform:none}
+.cl-vids .ci-box .ci{min-height:36px;padding:0 14px;font-size:12px}
+/* keep the buttons under the sticky menu */
+.ci-box,.desk,.td-stage{isolation:isolate}
+@media (max-width:860px){.ci{bottom:10px}.ci-box .ci,.cl-vids .ci-box .ci{position:static;display:block;min-height:44px;margin:10px 0 2px;padding:0 18px;font-size:13px;box-shadow:none}}
 </style>
 
 <header class="bar">
@@ -1129,6 +1140,42 @@ d.addEventListener('click',function(e){if(e.target===d)d.close();});})();
   window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);draw();
   rail.forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-go'),span=reel.offsetHeight-window.innerHeight;
     window.scrollTo({top:reel.getBoundingClientRect().top+window.scrollY+span*i/(n-1)+1,behavior:'smooth'})})});
+})();
+</script>
+<script>
+// "Click to interact" buttons: each one really works, and goes away once the piece is in use
+(function(){
+  var txt=window.matchMedia('(hover: none) and (pointer: coarse)').matches?'Tap to interact':'Click to interact';
+  function make(host,label,act,once){
+    var b=document.createElement('button');b.type='button';b.className='ci';b.textContent=txt;b.setAttribute('aria-label',txt+': '+label);
+    ['pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','keydown'].forEach(function(t){b.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+    b.addEventListener('click',function(e){e.stopPropagation();act();if(once)done(b,host)});
+    host.appendChild(b);return b;
+  }
+  function done(b,host){if(b.classList.contains('off'))return;if(document.activeElement===b&&host.tabIndex>=0)host.focus({preventScroll:true});b.classList.add('off')}
+  // decks: next slide
+  document.querySelectorAll('[data-tdeck]').forEach(function(d){
+    var st=d.querySelector('.td-stage'),nx=d.querySelector('.dk-next');if(!st||!nx)return;
+    var b=make(st,'next slide',function(){nx.click()},true);
+    ['pointerup','keydown'].forEach(function(t){st.addEventListener(t,function(){done(b,st)})});
+    d.querySelectorAll('.dk-nav button').forEach(function(n){n.addEventListener('click',function(){done(b,st)})});
+  });
+  // magazines: turn the page
+  ['mag','mag2'].forEach(function(id){
+    var w=document.getElementById(id+'Wrap'),nx=document.getElementById(id+'Next');if(!w||!nx)return;
+    var desk=w.parentNode,b=make(desk,'turn the page',function(){nx.click()},true);
+    desk.addEventListener('pointerdown',function(){done(b,desk)});w.addEventListener('keydown',function(){done(b,desk)});
+    [nx,document.getElementById(id+'Prev')].forEach(function(n){n.addEventListener('click',function(){done(b,desk)})});
+  });
+  // client openings: play again from the start
+  document.querySelectorAll('#client video').forEach(function(v){
+    var box=document.createElement('div');box.className='ci-box';v.parentNode.insertBefore(box,v);box.appendChild(v);
+    make(box,'replay the animation',function(){v._vis=true;(window.__loadVid?window.__loadVid(v):Promise.resolve()).then(function(){v.currentTime=0;var r=v.play();if(r&&r.catch)r.catch(function(){})})},false);
+  });
+  // boot room: open the first pair full size
+  var pin=document.querySelector('#boots .pin');
+  if(pin){var big=pin.querySelector('button'),b=make(pin,'see it full size',function(){big.click()},true);
+    document.querySelectorAll('#boots .pin > button:not(.ci)').forEach(function(x){x.addEventListener('click',function(){done(b,pin)})})}
 })();
 </script>
 </body></html>
