@@ -49,3 +49,4 @@ table{width:100%;border-collapse:collapse;margin-top:24px}th,td{text-align:left;
 @media(max-width:520px){th,td{font-size:16px;padding-right:8px}}
 
 .end{background:var(--blue);color:#fff}.end ul{list-style:none;padding:0}.end li{border-top:2px solid #6f86ea;padding:16px 0}.end li b{display:block;font-size:22px;line-height:1.2}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:24px;background:var(--blue);border:3px solid var(--ink);margin-top:26px}

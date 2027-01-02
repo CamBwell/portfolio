@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Maple Street case study</title>
@@ -41,6 +41,11 @@
 <ol class="flow"><li><b>Get a text</b>It names the clinic and the visit.</li><li><b>Answer one question</b>Can you come? Yes, or change it.</li><li><b>See the home screen</b>The next visit comes first.</li><li><b>Use a texted code</b>Only for private pages. No password.</li><li><b>Get the answer</b>In plain words, with details below.</li></ol>
 <p class="always">At every step: talk to a person</p></section>
 
+<section class="band soft" id="automation"><h2>When someone never answers</h2>
+<p>I also planned and tested a working automation. It reminds each patient, records the answer, and sends a second reminder only to people who have not replied. If there is still no answer, it asks staff to call.</p>
+<video id="demo" controls playsinline muted preload="metadata" poster="automation-demo.jpg" src="automation-demo.mp4" aria-label="A 54-second captioned video of the reminder automation, with no sound"></video>
+<p class="note said">54 seconds, captions, no sound. Made from a live run in Make with simulated patients. The sheet and emails were redrawn from that run.</p></section>
+
 <section class="band lil"><h2>The screen where everyone paused</h2>
 <p>Results and insurance are private, so the portal asks for a code first. In round 1, all three people paused there. My best guess was that the screen did not say why it was there or what the button would do.</p>
 <div class="ba"><figure><figcaption>Before: 3 of 3 paused</figcaption><div class="scr"><div><strong>One quick step</strong>Your results and insurance are private. We sent a code to your phone to be sure it is you.</div><div class="code">4821</div><p class="btn">Use code 4821</p></div></figure>
@@ -54,7 +59,7 @@
 <p class="note said">Feedback as I wrote it down. The two tasks I did not change took the same time in both rounds.</p></section>
 
 <section class="band soft"><div class="cols"><div><h2>What I can’t claim</h2><p>Three people is a small group, and round 2 used the same three. They had seen the portal before, so practice likely helped. To know how much the new screen did on its own, I would test it with people seeing it for the first time.</p></div>
-<div><h2>What I did</h2><p>I wrote the brief, set the design rules, ran the tests, and chose what to work on. An AI tool wrote the code and suggested the new code screen. The first portal took it about 5 minutes to build, and the fix took about 2.</p></div></div></section>
+<div><h2>What I did</h2><p>I wrote the brief, set the design rules, ran the tests, and chose what to work on. An AI tool wrote the code and suggested the new code screen. The first portal took it about 5 minutes to build, and the fix took about 2. It also built the reminder automation.</p></div></div></section>
 
 <section class="band end"><h2>What I would measure at a real clinic</h2>
 <ul class="cols"><li><b>No-show rate</b>Do fewer people miss visits?</li><li><b>Confirmations</b>How many answer the first text?</li><li><b>Reschedules</b>How many finish without calling?</li><li><b>Staff calls</b>Do scheduling calls go down?</li><li><b>Code screen exits</b>Does anyone leave there?</li></ul>
